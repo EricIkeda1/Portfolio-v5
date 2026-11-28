@@ -323,3 +323,11 @@
  .pf-dialog:has(.pf-detail-media) .pf-dialog-copy p{font-size:15px}
  .pf-dialog .pf-detail-media-hint{font-size:11px}
 }
+
+/* Keep academic milestones aligned when the mobile layout places them side by side. */
+@media(max-width:760px){
+ .pf-academic dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px;width:100%;max-width:none;margin:0;padding:0}
+ .pf-academic dl>div,.pf-academic dl>div+div{margin:0;min-width:0}
+ .pf-academic dt{line-height:1.4}
+ .pf-academic dd{margin:6px 0 0;font-size:clamp(16px,4.4vw,20px);line-height:1.4}
+}
