@@ -46,7 +46,7 @@ function ProjectDetailsMedia({ project }: { project: PortfolioProject }) {
   const [page, setPage] = useState(0)
   const [failed, setFailed] = useState(false)
   const hasDemo = /github\.com\/EricIkeda1\/Temperlights-Mobile\/?$/i.test(project.github || '')
-  const demoUrl = 'https://github.com/user-attachments/assets/ad20dd1c-f689-422a-8f4a-77b2ab65c8cc'
+  const demoUrl = '/project-previews/temperlights-demo.mp4'
   const move = (index: number) => {
     track.current?.scrollTo({left:index * track.current.clientWidth,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   }

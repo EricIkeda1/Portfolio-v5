@@ -17,6 +17,8 @@ download('https://files.passeidireto.com/Thumbnail/2900c236-de8d-4cbc-92fc-1d201
 # A real frame from the demonstration already published in the author's README.
 download('https://github.com/user-attachments/assets/ad20dd1c-f689-422a-8f4a-77b2ab65c8cc','/tmp/temperlights.mp4')
 subprocess.run(['ffmpeg','-loglevel','error','-ss','1.6','-i','/tmp/temperlights.mp4','-frames:v','1','-y',str(out/'temperlights.jpg')],check=True)
+# Host the original demonstration locally to avoid expiring GitHub redirect URLs.
+subprocess.run(['ffmpeg','-loglevel','error','-i','/tmp/temperlights.mp4','-vf','scale=-2:720','-c:v','libx264','-crf','25','-preset','fast','-c:a','aac','-movflags','+faststart','-y',str(out/'temperlights-demo.mp4')],check=True)
 # Render the original Django dashboard template against isolated settings: no production DB.
 source=root/'preview-sources/x4/Projeto/Frontend/GlassHub/GlassHubApp'
 html=(source/'templates/dashboard.html').read_text()
