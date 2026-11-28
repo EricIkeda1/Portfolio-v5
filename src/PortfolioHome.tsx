@@ -38,6 +38,43 @@ function WebShopPreview() {
     </div>
   </div>
 }
+
+function ProjectDetailsMedia({ project }: { project: PortfolioProject }) {
+  const { t } = useTranslation()
+  const track = useRef<HTMLDivElement>(null)
+  const video = useRef<HTMLVideoElement>(null)
+  const [page, setPage] = useState(0)
+  const [failed, setFailed] = useState(false)
+  const hasDemo = /github\.com\/EricIkeda1\/Temperlights-Mobile\/?$/i.test(project.github || '')
+  const demoUrl = 'https://github.com/user-attachments/assets/ad20dd1c-f689-422a-8f4a-77b2ab65c8cc'
+  const move = (index: number) => {
+    track.current?.scrollTo({left:index * track.current.clientWidth,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  }
+  if (!hasDemo) return <ProjectPreview project={project}/>
+  return <div className="pf-detail-media">
+    <div className="pf-detail-media-track" ref={track} role="region" aria-label={t('Imagens e vídeo do projeto')} onScroll={()=>{
+      const element=track.current
+      if(!element)return
+      const next=Math.round(element.scrollLeft / element.clientWidth)
+      setPage(next)
+      if(next===0)video.current?.pause()
+    }}>
+      <div className="pf-detail-media-slide"><ProjectPreview project={project}/></div>
+      <div className="pf-detail-media-slide pf-detail-video">
+        <video ref={video} controls playsInline preload="none" poster="/project-previews/temperlights.jpg" aria-label={t('Demonstração do Temperlights')} onError={()=>setFailed(true)}>
+          <source src={demoUrl} type="video/mp4"/>
+        </video>
+        {failed&&<a href={demoUrl} target="_blank" rel="noreferrer">{t('Abrir vídeo de demonstração')}</a>}
+      </div>
+    </div>
+    <div className="pf-detail-media-controls" aria-label={t('Selecionar mídia')}>
+      <button type="button" aria-pressed={page===0} onClick={()=>move(0)}>{t('Imagem')}</button>
+      <button type="button" aria-pressed={page===1} onClick={()=>move(1)}>{t('Vídeo de demonstração')}</button>
+    </div>
+    <p className="pf-detail-media-hint">{t('Deslize para o lado para ver a demonstração.')}</p>
+  </div>
+}
+
 function ProjectPreview({ project }: { project: PortfolioProject }) {
   const { t } = useTranslation()
   const [broken, setBroken] = useState(false)
@@ -161,7 +198,7 @@ function PortfolioView(){
       <PortfolioRating/>
     </main>
     <footer className="pf-footer" id="contato"><div className="pf-contact"><h2>{t('Vamos conversar')}</h2><ContactForm/></div><div className="pf-footer-bottom"><a href="#inicio"><ProtectedLogo className="pf-brand-logo" loading="lazy"/></a><a className="pf-footer-domain" href="https://ericyikeda.com.br/">ericyikeda.com.br</a><span>{t('Desenvolvido por Eric Y. Ikeda')}</span></div></footer>
-    {selected&&<dialog ref={dialog} className="pf-dialog" aria-labelledby="pf-project-title" onCancel={()=>setSelected(null)} onClick={e=>{if(e.target===e.currentTarget)setSelected(null)}}><button className="pf-dialog-close" aria-label={t('Fechar')} onClick={()=>setSelected(null)}>×</button><ProjectPreview project={selected}/><div className="pf-dialog-copy"><span className="pf-eyebrow">{t(selected.type)}</span><h2 id="pf-project-title">{selected.name}</h2><p>{t(selected.description)}</p><div className="pf-tags">{selected.tags.map(tag=><span key={tag}>{tag}</span>)}</div><ul>{selected.highlights.map(item=><li key={item}>{t(item)}</li>)}</ul>{/^https?:\/\//i.test(selected.github)&&<a className="pf-button" href={selected.github} target="_blank" rel="noreferrer">{t('Acessar projeto')}</a>}</div></dialog>}
+    {selected&&<dialog ref={dialog} className="pf-dialog" aria-labelledby="pf-project-title" onCancel={()=>setSelected(null)} onClick={e=>{if(e.target===e.currentTarget)setSelected(null)}}><button className="pf-dialog-close" aria-label={t('Fechar')} onClick={()=>setSelected(null)}>×</button><ProjectDetailsMedia key={selected.id} project={selected}/><div className="pf-dialog-copy"><span className="pf-eyebrow">{t(selected.type)}</span><h2 id="pf-project-title">{selected.name}</h2><p>{t(selected.description)}</p><div className="pf-tags">{selected.tags.map(tag=><span key={tag}>{tag}</span>)}</div><ul>{selected.highlights.map(item=><li key={item}>{t(item)}</li>)}</ul>{/^https?:\/\//i.test(selected.github)&&<a className="pf-button" href={selected.github} target="_blank" rel="noreferrer">{t('Acessar projeto')}</a>}</div></dialog>}
   </div>
 }
 export default function PortfolioHome(){return <PortfolioContentProvider><PortfolioView/></PortfolioContentProvider>}
