@@ -230,16 +230,20 @@ function ProjectsEditor({ projects, onProjectsChange }: { projects: PortfolioPro
   const [editing, setEditing] = useState<PortfolioProject | null>(null)
   const [creating, setCreating] = useState(false)
   const [draft, setDraft] = useState<Omit<PortfolioProject, 'id'>>(EMPTY_PROJECT)
+  const [tagsText, setTagsText] = useState('')
+  const [highlightsText, setHighlightsText] = useState('')
   const [notice, setNotice] = useState<Notice>(null)
   const [saving, setSaving] = useState(false)
 
   const openNew = () => {
     setEditing(null); setCreating(true); setNotice(null)
+    setTagsText(''); setHighlightsText('')
     setDraft({ ...EMPTY_PROJECT, sort_order: Math.max(0, ...projects.map((p) => p.sort_order)) + 1 })
   }
 
   const openEdit = (project: PortfolioProject) => {
     setCreating(false); setEditing(project); setNotice(null)
+    setTagsText(project.tags.join(', ')); setHighlightsText(project.highlights.join(', '))
     setDraft({ name: project.name, type: project.type, description: project.description, tags: [...project.tags], highlights: [...project.highlights], github: project.github, color: project.color, image_url: project.image_url ?? null, sort_order: project.sort_order, published: project.published !== false })
   }
 
@@ -248,7 +252,10 @@ function ProjectsEditor({ projects, onProjectsChange }: { projects: PortfolioPro
   const saveProject = async () => {
     setSaving(true); setNotice(null)
     try {
-      const saved = editing ? await updateAdminProject({ id: editing.id, ...draft }) : await createAdminProject(draft)
+      const parseItems = (text: string) => text.split(',').map(item => item.trim()).filter(Boolean)
+      const payload = { ...draft, tags: parseItems(tagsText), highlights: parseItems(highlightsText) }
+      if (payload.tags.length > 20 || payload.highlights.length > 20) throw new Error('Adicione no máximo 20 tecnologias e 20 destaques por projeto.')
+      const saved = editing ? await updateAdminProject({ id: editing.id, ...payload }) : await createAdminProject(payload)
       const next = editing ? projects.map((item) => item.id === saved.id ? saved : item) : [...projects, saved]
       next.sort((a, b) => a.sort_order - b.sort_order || a.id - b.id)
       onProjectsChange(next); announcePortfolioUpdate(); closeForm()
@@ -284,8 +291,8 @@ function ProjectsEditor({ projects, onProjectsChange }: { projects: PortfolioPro
             <label><span>Nome</span><input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} /></label>
             <label><span>Tipo</span><input value={draft.type} onChange={(e) => setDraft({ ...draft, type: e.target.value })} placeholder="Ex.: Sistema Web" /></label>
             <label><span>Descrição</span><textarea rows={6} value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} /></label>
-            <label><span>Tecnologias / tags</span><input value={draft.tags.join(', ')} onChange={(e) => setDraft({ ...draft, tags: e.target.value.split(',').map((tag) => tag.trim()).filter(Boolean) })} placeholder="React, TypeScript, Neon" /></label>
-            <label><span>Destaques</span><input value={draft.highlights.join(', ')} onChange={(e) => setDraft({ ...draft, highlights: e.target.value.split(',').map((item) => item.trim()).filter(Boolean) })} placeholder="Responsivo, API REST, Login" /></label>
+            <label><span>Tecnologias / tags</span><input value={tagsText} onChange={(e) => setTagsText(e.target.value)} aria-describedby="project-tags-help" placeholder="React, TypeScript, Neon" /><small id="project-tags-help">Separe as tecnologias por vírgulas. Até 20 itens.</small></label>
+            <label><span>Destaques</span><input value={highlightsText} onChange={(e) => setHighlightsText(e.target.value)} aria-describedby="project-highlights-help" placeholder="Responsivo, API REST, Login" /><small id="project-highlights-help">Separe os destaques por vírgulas. Até 20 itens.</small></label>
           </div>
           <div className="admin-form-stack">
             <label><span>GitHub / link do projeto</span><input value={draft.github} onChange={(e) => setDraft({ ...draft, github: e.target.value })} /></label>
