@@ -66,6 +66,10 @@ export default function LinksPage() {
         <TypingName />
         <p className="links-bio">Tecnologia, jogos e vida real.</p>
         </header>
+        <a className="links-portfolio" href="https://www.ericyikeda.com.br/" target="_blank" rel="noopener noreferrer">
+          <span className="links-portfolio-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8m-4-4v4m-3-9-2 2 2 2m6-4 2 2-2 2"/></svg></span>
+          <span className="links-portfolio-copy"><strong>Conheça meu portfólio</strong><small>Ideias que viraram projetos reais</small></span>
+        </a>
         <ShareLinks />
         <nav className="links-nav" aria-label="Minhas redes sociais">
           {networks.map(network => (
