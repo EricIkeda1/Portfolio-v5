@@ -1,3 +1,4 @@
+import InstallAppPanel, { useAdminInstall } from './InstallAppPanel'
 import RatingsPanel from './RatingsPanel'
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import {
@@ -19,6 +20,7 @@ import MessagesInbox from './MessagesInbox'
 import ProfileImagePreview from './ProfileImagePreview'
 
 type IconName =
+  | 'install'
   | 'dashboard'
   | 'profile'
   | 'projects'
@@ -50,6 +52,7 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   }
 
   const paths: Record<IconName, ReactNode> = {
+    install: <><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 6v8m-3-3 3 3 3-3M10 18h4"/></>,
     dashboard: <><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></>,
     profile: <><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4.2 3.3-6.3 7.5-6.3s6.7 2.1 7.5 6.3"/></>,
     projects: <><path d="M4 7.5h6l1.7 2H20v9.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7.5V5a2 2 0 0 1 2-2h4l1.5 2H18a2 2 0 0 1 2 2v2.5"/></>,
@@ -133,6 +136,7 @@ const navigation = [
   { id: 'personal-messages', label: 'Recados pessoais', icon: 'contact' as IconName },
   { id: 'ratings', label: 'Avaliações', icon: 'contact' as IconName },
   { id: 'messages', label: 'Contatos do portfólio', icon: 'contact' as IconName },
+  { id: 'install', label: 'Instalar app', icon: 'install' as IconName },
   { id: 'settings', label: 'Configurações', icon: 'settings' as IconName },
 ]
 
@@ -418,7 +422,7 @@ function SettingsPanel({ user, onUserUpdated }: { user: AdminUser; onUserUpdated
   )
 }
 
-function Dashboard({ user, onUserUpdated, onLogout }: { user: AdminUser; onUserUpdated: (user: AdminUser) => void; onLogout: () => void }) {
+function Dashboard({ user, onUserUpdated, onLogout, installation }: { installation: ReturnType<typeof useAdminInstall>;  user: AdminUser; onUserUpdated: (user: AdminUser) => void; onLogout: () => void }) {
   const [active, setActive] = useState(() => typeof window === 'undefined' ? 'overview' : window.location.hash === '#recados' ? 'personal-messages' : window.location.hash === '#mensagens' ? 'messages' : 'overview')
   const [mobileMenu, setMobileMenu] = useState(false)
   const [compactViewport, setCompactViewport] = useState(() => window.matchMedia('(max-width: 760px)').matches)
@@ -513,6 +517,7 @@ function Dashboard({ user, onUserUpdated, onLogout }: { user: AdminUser; onUserU
           {loading && <div className="admin-panel-card"><p className="admin-setting-description">Carregando conteúdo do Neon...</p></div>}
           {!loading && loadError && <div className="admin-toast-demo admin-toast-error">{loadError}</div>}
           <div key={active} className="admin-page-transition">
+          {active === 'install' && <InstallAppPanel installation={installation} />}
           {!loading && !loadError && active === 'overview' && <Overview content={content} onNavigate={navigate} />}
           {!loading && !loadError && active === 'profile' && <ProfileEditor content={content} onUpdated={setContent} />}
           {!loading && !loadError && active === 'projects' && <ProjectsEditor projects={content.projects} onProjectsChange={updateProjects} />}
@@ -529,6 +534,7 @@ function Dashboard({ user, onUserUpdated, onLogout }: { user: AdminUser; onUserU
 }
 
 export default function AdminPage() {
+  const installation = useAdminInstall()
   useEffect(() => {
     if (document.querySelector('link[rel=manifest]')) return
     const link = document.createElement('link')
@@ -549,5 +555,5 @@ export default function AdminPage() {
   }, [])
 
   if (checking) return <div className="admin-login-page"><main className="admin-login-card"><div className="admin-login-copy"><div className="section-label">Área restrita</div><h1>Verificando <span>sessão</span></h1><p>Conectando ao painel administrativo...</p></div></main></div>
-  return user ? <Dashboard user={user} onUserUpdated={setUser} onLogout={() => setUser(null)} /> : <LoginScreen onLogin={setUser} />
+  return user ? <Dashboard installation={installation} user={user} onUserUpdated={setUser} onLogout={() => setUser(null)} /> : <LoginScreen onLogin={setUser} />
 }
