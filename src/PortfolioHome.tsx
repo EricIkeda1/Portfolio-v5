@@ -45,12 +45,13 @@ function ProjectDetailsMedia({ project }: { project: PortfolioProject }) {
   const video = useRef<HTMLVideoElement>(null)
   const [page, setPage] = useState(0)
   const [failed, setFailed] = useState(false)
+  const hasGallery = /github\.com\/EricIkeda1\/Eng2025(?:\.git)?\/?$/i.test(project.github || '')
   const hasDemo = /github\.com\/EricIkeda1\/Temperlights-Mobile\/?$/i.test(project.github || '')
   const demoUrl = '/project-previews/temperlights-demo.mp4'
   const move = (index: number) => {
     track.current?.scrollTo({left:index * track.current.clientWidth,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   }
-  if (!hasDemo) return <ProjectPreview project={project}/>
+  if (!hasDemo && !hasGallery) return <ProjectPreview project={project}/>
   return <div className="pf-detail-media">
     <div className="pf-detail-media-track" ref={track} role="region" aria-label={t('Imagens e vídeo do projeto')} onScroll={()=>{
       const element=track.current
@@ -59,17 +60,17 @@ function ProjectDetailsMedia({ project }: { project: PortfolioProject }) {
       setPage(next)
       if(next===0)video.current?.pause()
     }}>
-      <div className="pf-detail-media-slide"><ProjectPreview project={project}/></div>
-      <div className="pf-detail-media-slide pf-detail-video">
+      <div className="pf-detail-media-slide"><ProjectPreview project={hasGallery ? {...project, image_url: '/project-previews/eng2025-inicio.jpg'} : project}/></div>
+      {hasGallery ? <div className="pf-detail-media-slide"><ProjectPreview project={{...project, image_url: '/project-previews/eng2025-graficos.jpg'}}/></div> : <div className="pf-detail-media-slide pf-detail-video">
         <video ref={video} controls playsInline preload="none" poster="/project-previews/temperlights.jpg" aria-label={t('Demonstração do Temperlights')} onError={()=>setFailed(true)}>
           <source src={demoUrl} type="video/mp4"/>
         </video>
         {failed&&<a href={demoUrl} target="_blank" rel="noreferrer">{t('Abrir vídeo de demonstração')}</a>}
-      </div>
+      </div>}
     </div>
     <div className="pf-detail-media-controls" aria-label={t('Selecionar mídia')}>
-      <button type="button" aria-pressed={page===0} onClick={()=>move(0)}>{t('Imagem')}</button>
-      <button type="button" aria-pressed={page===1} onClick={()=>move(1)}>{t('Vídeo de demonstração')}</button>
+      <button type="button" aria-pressed={page===0} onClick={()=>move(0)}>{t(hasGallery ? 'Início' : 'Imagem')}</button>
+      <button type="button" aria-pressed={page===1} onClick={()=>move(1)}>{t(hasGallery ? 'Gráficos' : 'Vídeo de demonstração')}</button>
     </div>
     <p className="pf-detail-media-hint">{t('Deslize para o lado para ver a demonstração.')}</p>
   </div>
