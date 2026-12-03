@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { PortfolioContentProvider, usePortfolioContent } from './context/PortfolioContentContext'
 import { LanguageSelector, useTranslation } from './i18n/LanguageContext'
 import ProtectedLogo from './components/ProtectedLogo'
+import ProjectImageZoom from './components/ProjectImageZoom'
 import ProjectCarousel from './components/ProjectCarousel'
 import DeveloperRoles from './components/DeveloperRoles'
 import PortfolioJourney from './components/PortfolioJourney'
@@ -51,7 +52,7 @@ function ProjectDetailsMedia({ project }: { project: PortfolioProject }) {
   const move = (index: number) => {
     track.current?.scrollTo({left:index * track.current.clientWidth,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   }
-  if (!hasDemo && !hasGallery) return <ProjectPreview project={project}/>
+  if (!hasDemo && !hasGallery) return <ProjectPreview expandable project={project}/>
   return <div className="pf-detail-media">
     <div className="pf-detail-media-track" ref={track} role="region" aria-label={t('Imagens e vídeo do projeto')} onScroll={()=>{
       const element=track.current
@@ -60,8 +61,8 @@ function ProjectDetailsMedia({ project }: { project: PortfolioProject }) {
       setPage(next)
       if(next===0)video.current?.pause()
     }}>
-      <div className="pf-detail-media-slide"><ProjectPreview project={hasGallery ? {...project, image_url: '/project-previews/eng2025-inicio.jpg'} : project}/></div>
-      {hasGallery ? <div className="pf-detail-media-slide"><ProjectPreview project={{...project, image_url: '/project-previews/eng2025-graficos.jpg'}}/></div> : <div className="pf-detail-media-slide pf-detail-video">
+      <div className="pf-detail-media-slide"><ProjectPreview expandable project={hasGallery ? {...project, image_url: '/project-previews/eng2025-inicio.jpg'} : project}/></div>
+      {hasGallery ? <div className="pf-detail-media-slide"><ProjectPreview expandable project={{...project, image_url: '/project-previews/eng2025-graficos.jpg'}}/></div> : <div className="pf-detail-media-slide pf-detail-video">
         <video ref={video} controls playsInline preload="none" poster="/project-previews/temperlights.jpg" aria-label={t('Demonstração do Temperlights')} onError={()=>setFailed(true)}>
           <source src={demoUrl} type="video/mp4"/>
         </video>
@@ -76,7 +77,7 @@ function ProjectDetailsMedia({ project }: { project: PortfolioProject }) {
   </div>
 }
 
-function ProjectPreview({ project }: { project: PortfolioProject }) {
+function ProjectPreview({ project, expandable = false }: { project: PortfolioProject; expandable?: boolean }) {
   const { t } = useTranslation()
   const [broken, setBroken] = useState(false)
   const [discovered, setDiscovered] = useState<PreviewAsset | null>(null)
@@ -103,7 +104,7 @@ function ProjectPreview({ project }: { project: PortfolioProject }) {
     return()=>{active=false;observer.disconnect()}
   },[project.id,project.github,project.image_url])
   useEffect(()=>setBroken(false),[project.image_url])
-  if ((project.image_url || discovered) && !broken) return <div className={`pf-real-preview ${discovered?.kind==='document' ? 'pf-real-document' : /mobile|flutter|ademicon|temperlights/i.test(`${project.type} ${project.name}`) ? 'pf-real-mobile' : ''}`}><div className="pf-preview-chrome" aria-hidden="true"><i/><i/><i/><span>{project.name}</span></div><img src={project.image_url || discovered!.image_url} alt={`${project.name} — captura real do projeto`} loading="lazy" decoding="async" onError={()=>setBroken(true)}/>{discovered?.label&&<small className="pf-preview-source">{discovered.label}</small>}</div>
+  if ((project.image_url || discovered) && !broken) return <div className={`pf-real-preview ${/\/Eng2025(?:\.git)?\/?$/i.test(project.github) ? 'pf-preview-full' : ''} ${discovered?.kind==='document' ? 'pf-real-document' : /mobile|flutter|ademicon|temperlights/i.test(`${project.type} ${project.name}`) ? 'pf-real-mobile' : ''}`}><div className="pf-preview-chrome" aria-hidden="true"><i/><i/><i/><span>{project.name}</span></div>{expandable ? <ProjectImageZoom src={project.image_url || discovered!.image_url} alt={project.name} onError={()=>setBroken(true)}/> : <img src={project.image_url || discovered!.image_url} alt={`${project.name} — captura real do projeto`} loading="lazy" decoding="async" onError={()=>setBroken(true)}/>}{discovered?.label&&<small className="pf-preview-source">{discovered.label}</small>}</div>
   return <div ref={preview} className="pf-preview-empty"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="5" y="8" width="38" height="27" rx="3"/><path d="M17 41h14M24 35v6M17 18l-5 4 5 4m14-8 5 4-5 4"/></svg><strong>{project.name}</strong><span>{t('Prévia real ainda não disponível')}</span><small>{t('Clique para conhecer o projeto')}</small></div>
 }
 
