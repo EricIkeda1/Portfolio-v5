@@ -360,3 +360,12 @@
 .pf-dialog .pf-image-pan img{flex:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;object-fit:contain!important}
 
 .pf-dialog .pf-image-pan img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+
+/* Only the active caption contributes to carousel height. */
+.pf-coverflow-track{align-items:flex-start;padding-bottom:10px}
+.pf-coverflow-slide:not([data-side=active]) .pf-project-info{display:none}
+.pf-coverflow .pf-project-info{min-height:0;padding-bottom:8px}
+@media(max-width:760px){
+ .pf-coverflow-track{padding-bottom:8px}
+ .pf-coverflow .pf-project-info{padding-top:14px;padding-bottom:6px}
+}
