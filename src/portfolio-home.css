@@ -369,3 +369,8 @@
  .pf-coverflow-track{padding-bottom:8px}
  .pf-coverflow .pf-project-info{padding-top:14px;padding-bottom:6px}
 }
+
+.pf-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:28px}
+.pf-hero-actions .pf-button{margin:0}
+.pf-home .pf-hero-social{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--pf-line);border-radius:10px;font-size:14px;font-weight:700;text-decoration:none}
+.pf-home .pf-hero-social:hover{background:var(--pf-card);border-color:currentColor}
