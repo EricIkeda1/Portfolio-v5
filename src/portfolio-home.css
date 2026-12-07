@@ -374,3 +374,12 @@
 .pf-hero-actions .pf-button{margin:0}
 .pf-home .pf-hero-social{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--pf-line);border-radius:10px;font-size:14px;font-weight:700;text-decoration:none}
 .pf-home .pf-hero-social:hover{background:var(--pf-card);border-color:currentColor}
+
+.pf-hero-actions :is(.pf-button,.pf-hero-social){gap:8px;min-height:44px;padding:10px 14px;border-radius:999px;font-size:14px;font-weight:700;transition:background-color .18s,border-color .18s}
+.pf-hero-actions .pf-button:hover{transform:none}
+.pf-hero-actions svg{width:18px;height:18px;flex:none}
+.pf-home .pf-hero-social{background:var(--pf-card)}
+.pf-hero-linkedin svg{color:#2467a7}
+.pf-home[data-theme=dark] .pf-hero-linkedin svg{color:#80baff}
+@media(max-width:420px){.pf-hero-actions{gap:6px}.pf-hero-actions :is(.pf-button,.pf-hero-social){padding-inline:10px;gap:6px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.pf-hero-actions a{transition:none}}

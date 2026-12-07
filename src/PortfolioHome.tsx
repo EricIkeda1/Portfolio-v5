@@ -191,9 +191,18 @@ function PortfolioView(){
     <header className="pf-nav" ref={nav}><a className="pf-brand" href="#inicio" onClick={()=>setMenu(false)}><ProtectedLogo className="pf-brand-logo"/></a><nav id="pf-menu" className={menu?'is-open':''} aria-label={t('Navegação principal')} inert={mobileMenu && !menu}><div className="pf-menu-inner">{[['Início','#inicio'],['Projetos','#experiencia'],['Sobre','#sobre'],['Contato','#contato']].map(([label,href])=><a key={href} href={href} onClick={()=>setMenu(false)}>{t(label)}</a>)}</div></nav><div className="pf-nav-tools"><a className="pf-nav-xp" href="#jornada" aria-label={`${journeyXp} XP · ${t('Suas conquistas')}`}><span key={journeyXp}>{journeyXp}</span><small>XP</small></a><LanguageSelector/><button className="pf-theme" onClick={changeTheme} aria-label={t(dark?'Ativar tema claro':'Ativar tema escuro')}><ThemeIcon dark={dark}/></button><button ref={toggle} className="pf-menu-button" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-controls="pf-menu" aria-label={t(menu?'Fechar menu':'Abrir menu')}><span/><span/><span/></button></div></header>
     <main className="pf-content">
       <section className="pf-hero"><div><span className="pf-eyebrow">{t('PORTFÓLIO • WEB & MOBILE')}</span><h1>Eric Ikeda</h1><DeveloperRoles/><div className="pf-hero-actions">
-        <a className="pf-button" href="#experiencia">{t('Ver projetos')}</a>
-        <a className="pf-hero-social" href="https://www.linkedin.com/in/ericikeda1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a className="pf-hero-social" href="https://github.com/EricIkeda1" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a className="pf-button" href="#experiencia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/></svg>
+          {t('Portfólio')}
+        </a>
+        <a className="pf-hero-social pf-hero-linkedin" href="https://www.linkedin.com/in/ericikeda1/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2ZM8 19H5V9h3ZM6.5 7.7A1.7 1.7 0 1 1 6.5 4.3a1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.2c0-2.5-3-2.3-3 0V19h-3V9h3v1.3c1.4-2.5 6-2.6 6 2.4Z"/></svg>
+          LinkedIn
+        </a>
+        <a className="pf-hero-social" href="https://github.com/EricIkeda1" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.69-1.46-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v3c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>
+          GitHub
+        </a>
       </div></div><div className="pf-hero-art"><WebShopPreview/><span className="pf-art-caption">{t('WebShop • prévia do projeto')}</span></div></section>
       <PortfolioJourney onProgress={setJourneyXp}/>
       <section className="pf-about-row" id="sobre"><div className="pf-about"><img className="pf-about-photo" src="/api/profile-image?size=avatar" alt="Eric Ikeda" width="160" height="160" loading="eager" decoding="async"/><h2>{t('Sobre')}</h2><p>{t('Sou de Ibiporã, PR. Crio interfaces web e mobile com React, TypeScript e Flutter.')}</p><details><summary>{t('Mais sobre meu trabalho')}</summary>{content.about_text.split(/\n\s*\n/).map((paragraph,i)=><p key={i}>{t(paragraph)}</p>)}</details><span className="pf-signature" aria-label="Eric">Eric.</span></div><GitHubNumbers github={content.github}/></section>
