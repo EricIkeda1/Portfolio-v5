@@ -741,3 +741,65 @@
 @media(max-width:760px){
  .pf-home .pf-certificates{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:18px;padding-right:18px}
 }
+
+
+/* Certificates: full-width section with typography and cards scaled to match other sections. */
+.pf-home main.pf-content>.pf-certificates{
+  position:relative;
+  left:50%;
+  width:100vw;
+  max-width:none;
+  margin-left:-50vw;
+  margin-right:-50vw;
+  padding:clamp(64px,7vw,104px) max(40px,calc((100vw - 1360px)/2));
+  min-height:620px;
+  border-radius:0;
+  overflow:hidden;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading{
+  max-width:1360px;
+  margin:0 auto 30px;
+  align-items:center;
+  min-height:140px;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-kicker{font-size:13px;padding:8px 15px;margin-bottom:16px}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading h2{font-size:clamp(46px,5vw,66px);letter-spacing:-.06em}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading p{font-size:17px;line-height:1.65;max-width:650px;margin-top:15px}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-emblem{width:150px;height:120px;font-size:86px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-filters{max-width:1360px;margin:0 auto 22px;gap:10px;padding-bottom:18px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-filters button{font-size:13px;padding:10px 17px;gap:9px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-filters button small{font-size:11px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-grid{max-width:1360px;margin:0 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-tile{padding:14px;border-radius:18px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-thumb{height:clamp(170px,15vw,230px);border-radius:10px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-file{width:27px;height:27px;font-size:15px;right:10px;top:10px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-tile-title{gap:12px;margin-top:14px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-brand{width:42px;height:42px;border-radius:10px;font-size:11px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-tile-title strong{font-size:16px;line-height:1.35}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-tile-title small{font-size:13px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-tile-meta{font-size:12px;gap:16px;margin-top:13px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-view-link{font-size:12px;margin-top:13px;padding-top:11px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-view-link b{font-size:17px}
+@media(max-width:900px){
+ .pf-home main.pf-content>.pf-certificates{padding:54px 28px;min-height:0}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-thumb{height:clamp(145px,24vw,200px)}
+}
+@media(max-width:600px){
+ .pf-home main.pf-content>.pf-certificates{padding:44px 18px;margin-top:44px;margin-bottom:44px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificates-heading{min-height:0;margin-bottom:18px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificates-heading h2{font-size:42px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificates-heading p{font-size:14px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificates-emblem{width:66px;height:58px;font-size:42px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-filters{margin-bottom:14px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-filters button{font-size:11px;padding:8px 12px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-tile{padding:8px;border-radius:13px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-thumb{height:105px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-tile-title{gap:7px;margin-top:9px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-brand{width:28px;height:28px;font-size:8px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-tile-title strong{font-size:11px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-tile-title small{font-size:9px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-tile-meta{font-size:8px;gap:7px;margin-top:8px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-view-link{font-size:9px;margin-top:8px;padding-top:7px}
+}
