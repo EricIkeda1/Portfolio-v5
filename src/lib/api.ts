@@ -154,7 +154,7 @@ export function createAdminCertificate(certificate: Omit<PortfolioCertificate, '
 }
 
 export function updateAdminCertificate(certificate: PortfolioCertificate) {
-  return request<PortfolioCertificate>('/api/admin-certificates', {
+  return request<PortfolioCertificate>('/api/admin-content?certificates=1', {
     method: 'PUT',
     body: JSON.stringify(certificate),
   })
