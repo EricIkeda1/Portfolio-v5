@@ -170,7 +170,7 @@ function CertificateShowcase({ certificates }: { certificates: PortfolioCertific
  const dialog=useRef<HTMLDialogElement>(null)
  const index=items.findIndex(x=>x.id===selected)
  const current=items[index]
- useEffect(()=>{if(current){dialog.current?.showModal();const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old}}},[selected])
+ useEffect(()=>{if(current){if(!dialog.current?.open)dialog.current?.showModal();const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old}}},[selected])
  const close=()=>{dialog.current?.close();setSelected(null);setZoom(100)}
  const move=(n:number)=>{setSelected(items[(index+n+items.length)%items.length].id);setZoom(100)}
  if(!items.length)return null
