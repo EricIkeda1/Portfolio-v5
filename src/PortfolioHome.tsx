@@ -207,31 +207,26 @@ function PortfolioView(){
       <PortfolioJourney onProgress={setJourneyXp}/>
       <section className="pf-about-row" id="sobre"><div className="pf-about"><img className="pf-about-photo" src="/api/profile-image?size=avatar" alt="Eric Ikeda" width="160" height="160" loading="eager" decoding="async"/><h2>{t('Sobre')}</h2><p>{t('Sou de Ibiporã, PR. Crio interfaces web e mobile com React, TypeScript e Flutter.')}</p><details><summary>{t('Mais sobre meu trabalho')}</summary>{content.about_text.split(/\n\s*\n/).map((paragraph,i)=><p key={i}>{t(paragraph)}</p>)}</details><span className="pf-signature" aria-label="Eric">Eric.</span></div><GitHubNumbers github={content.github}/></section>
       <section className="pf-projects" id="experiencia"><div className="pf-section-title"><h2>{t('Projetos')}</h2><span>{t('Ideias que viraram experiências.')}</span></div><ProjectCarousel count={projects.length}>{projects.map(project=><button className="pf-project-card" key={project.id} onClick={()=>{setSelected(project);window.dispatchEvent(new Event('portfolio-project-open'))}}><ProjectPreview project={project}/><div className="pf-project-info"><div><h3>{project.name}</h3><p>{t(project.type)}{project.tags.length ? ` · ${project.tags.slice(0,2).join(' / ')}`:''}</p></div><span className="pf-project-plus" aria-hidden="true">+</span></div></button>)}</ProjectCarousel>{!projects.length&&<p>{t('Nenhum projeto cadastrado.')}</p>}</section>
-      <section className="pf-certificates" id="certificados">
+      {content.certificates.some(certificate=>certificate.published!==false) && <section className="pf-certificates" id="certificados">
         <div className="pf-section-title">
           <h2>{t('Certificados')}</h2>
           <span>{t('Aprendizado contínuo e evolução profissional.')}</span>
         </div>
         <div className="pf-certificates-grid">
-          {[
-            {title:'Itaú — Java com Inteligência Artificial',issuer:'Itaú · Certification Program',detail:'45 horas · Dezembro de 2026',image:'/certificates/itau-java-ia.webp',alt:'Certificado Itaú — Java com Inteligência Artificial'},
-            {title:'Desenvolvimento Web Completo',issuer:'Udemy',detail:'20 cursos + 20 projetos · 119,5 horas · Agosto de 2024',image:'/certificates/desenvolvimento-web-completo.webp',alt:'Certificado Udemy — Desenvolvimento Web Completo'},
-            {title:'Metodologias Ágeis para Desenvolvimento de Software',issuer:'SENAI Londrina',detail:'40 horas · Agosto de 2024',image:'/certificates/metodologias-ageis-senai.webp',alt:'Certificado SENAI — Metodologias Ágeis para Desenvolvimento de Software'},
-            {title:'Metodologia de Pesquisa e Redação Científica',issuer:'UniSenaiPR',detail:'100 horas/aula · Agosto de 2024',image:'/certificates/pesquisa-redacao-cientifica.webp',alt:'Certificado UniSenaiPR — Metodologia de Pesquisa e Redação Científica'},
-            {title:'Engenharia de Prompt para Engenheiros de Software',issuer:'USP/Esalq',detail:'Março de 2026',image:'/certificates/engenharia-de-prompt-usp.webp',alt:'Certificado USP/Esalq — Engenharia de Prompt para Engenheiros de Software'}
-          ].map(certificate=><article className="pf-certificate-card" key={certificate.image}>
+          {content.certificates.filter(certificate=>certificate.published!==false).sort((a,b)=>a.sort_order-b.sort_order).map(certificate=><article className="pf-certificate-card" key={certificate.id}>
             <div className="pf-certificate-image">
-              <ProjectImageZoom src={certificate.image} alt={certificate.alt} onError={()=>{}}/>
+              <ProjectImageZoom src={certificate.image_url} alt={certificate.title} onError={()=>{}}/>
             </div>
             <div className="pf-certificate-info">
-              <span className="pf-certificate-issuer">{certificate.issuer}</span>
+              {certificate.issuer && <span className="pf-certificate-issuer">{certificate.issuer}</span>}
               <h3>{t(certificate.title)}</h3>
-              <p>{t(certificate.detail)}</p>
+              {certificate.description && <p>{t(certificate.description)}</p>}
+              {(certificate.issued_at || certificate.workload) && <p>{[certificate.issued_at,certificate.workload].filter(Boolean).join(' · ')}</p>}
               <span className="pf-certificate-open">{t('Visualizar certificado')}</span>
             </div>
           </article>)}
         </div>
-      </section>
+      </section>}
       <section className="pf-stack" id="habilidades"><h2>{t('Stack técnica')}</h2><div>{stack.map(([name,slug])=><div className="pf-tech" key={name}><img src={`/tech/${slug}.svg`} alt="" width="38" height="38" loading="lazy"/><span>{name}</span></div>)}</div></section>
       <section className="pf-academic" id="formacao"><div><h2>{t('Trajetória acadêmica')}</h2><h3>{t('Engenharia de Software')}</h3><p>UniSenaiPR · Londrina</p></div><dl><div><dt>{t('Ingresso')}</dt><dd>{t('Julho de 2021')}</dd></div><div><dt>{t('Conclusão')}</dt><dd>{t('Agosto de 2026')}</dd></div></dl><figure className="pf-campus"><img src="https://unisenaipr.com.br/documents/13408686/13604051/unisenai-campus-londrina%20%285%29%20%281%29-10638643.jpg/06fdb88d-851c-9950-f9a1-6b9a06c1fcc0?download=true" alt="Campus UniSenai PR em Londrina" loading="lazy" decoding="async" width="800" height="500"/><figcaption><span>UniSenai PR</span><a href="https://unisenaipr.com.br/campus-e-polos" target="_blank" rel="noreferrer">Campus Londrina · Foto institucional</a></figcaption></figure></section>
       <section className="pf-evolution" id="evolucao"><h2>{t('Evolução do portfólio')}</h2><p className="pf-evolution-intro">{t('Cada versão, um novo olhar. Explore essa evolução.')}</p><ol>{versions.map((url,i)=><li key={url}><a href={url} target={i<4?'_blank':undefined} rel={i<4?'noreferrer':undefined} aria-label={`${t('Portfólio')} V${i+1}`}><div className={`pf-version-preview pf-version-${i}`} aria-hidden="true"><header><span/><span/><span/></header><i/><div><b/><b/><b/></div><em>Eric Ikeda</em></div><span className="pf-version-dot"/><strong>V{i+1}</strong><span className="pf-version-invite">{t(i===4?'Você está aqui':'Explorar versão')}</span>{i===4&&<small>{t('Atual')}</small>}</a></li>)}</ol></section>
