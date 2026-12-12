@@ -12,7 +12,19 @@ export interface PortfolioProject {
   published?: boolean
 }
 
-export interface PortfolioCertificate {\n  id: number\n  title: string\n  issuer: string\n  description: string\n  issued_at: string\n  workload: string\n  image_url: string\n  sort_order: number\n  published?: boolean\n}\n\nexport interface PortfolioContent {
+export interface PortfolioCertificate {
+  id: number
+  title: string
+  issuer: string
+  description: string
+  issued_at: string
+  workload: string
+  image_url: string
+  sort_order: number
+  published?: boolean
+}
+
+export interface PortfolioContent {
   about_text: string
   profile_image_url: string
   whatsapp: string
@@ -22,6 +34,7 @@ export interface PortfolioCertificate {\n  id: number\n  title: string\n  issuer
   resume_url: string
   updated_at: string
   projects: PortfolioProject[]
+  certificates: PortfolioCertificate[]
 }
 
 export const DEFAULT_ABOUT_TEXT = `Meu nome é Eric, sou desenvolvedor de software e gosto de transformar ideias em projetos reais. Desenvolvo sites, sistemas e aplicações, sempre buscando criar soluções modernas, rápidas e que realmente façam a diferença para quem as utiliza.
@@ -105,6 +118,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
   resume_url: DEFAULT_RESUME_URL,
   updated_at: '',
   projects: DEFAULT_PROJECTS,
+  certificates: [],
 }
 
 
@@ -146,6 +160,7 @@ export function normalizePortfolioContent(value: unknown): PortfolioContent {
       typeof raw.updated_at === 'string'
         ? raw.updated_at
         : '',
-    projects: Array.isArray(raw.projects) ? raw.projects : DEFAULT_CONTENT.projects,\n    certificates: Array.isArray(raw.certificates) ? raw.certificates as PortfolioCertificate[] : [],
+    projects: Array.isArray(raw.projects) ? raw.projects : DEFAULT_CONTENT.projects,
+    certificates: Array.isArray(raw.certificates) ? raw.certificates as PortfolioCertificate[] : [],
   }
 }
