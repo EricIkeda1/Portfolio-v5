@@ -208,39 +208,15 @@ function PortfolioView(){
       <section className="pf-about-row" id="sobre"><div className="pf-about"><img className="pf-about-photo" src="/api/profile-image?size=avatar" alt="Eric Ikeda" width="160" height="160" loading="eager" decoding="async"/><h2>{t('Sobre')}</h2><p>{t('Sou de Ibiporã, PR. Crio interfaces web e mobile com React, TypeScript e Flutter.')}</p><details><summary>{t('Mais sobre meu trabalho')}</summary>{content.about_text.split(/\n\s*\n/).map((paragraph,i)=><p key={i}>{t(paragraph)}</p>)}</details><span className="pf-signature" aria-label="Eric">Eric.</span></div><GitHubNumbers github={content.github}/></section>
       <section className="pf-projects" id="experiencia"><div className="pf-section-title"><h2>{t('Projetos')}</h2><span>{t('Ideias que viraram experiências.')}</span></div><ProjectCarousel count={projects.length}>{projects.map(project=><button className="pf-project-card" key={project.id} onClick={()=>{setSelected(project);window.dispatchEvent(new Event('portfolio-project-open'))}}><ProjectPreview project={project}/><div className="pf-project-info"><div><h3>{project.name}</h3><p>{t(project.type)}{project.tags.length ? ` · ${project.tags.slice(0,2).join(' / ')}`:''}</p></div><span className="pf-project-plus" aria-hidden="true">+</span></div></button>)}</ProjectCarousel>{!projects.length&&<p>{t('Nenhum projeto cadastrado.')}</p>}</section>
       {content.certificates.some(certificate=>certificate.published!==false) && <section className="pf-certificates" id="certificados">
-        <header className="pf-certificates-intro">
-          <div>
-            <span className="pf-certificates-kicker">{t('ARQUIVO DE APRENDIZADO')} <i/></span>
-            <h2>{t('Conhecimento em construção.')}</h2>
-            <p>{t('Uma coleção de cursos, estudos e experiências que fazem parte da minha formação.')}</p>
-          </div>
-          <div className="pf-certificates-counter">
-            <strong>{String(content.certificates.filter(certificate=>certificate.published!==false).length).padStart(2,'0')}</strong>
-            <span>{t('DOCUMENTOS')}</span>
-          </div>
-        </header>
-        <div className="pf-certificates-ledger">
-          <div className="pf-certificates-ledger-heading">
-            <span>{t('REGISTRO')}</span><span>{t('FORMAÇÃO E CERTIFICAÇÕES')}</span><span>{t('DOCUMENTO')}</span>
-          </div>
-          {content.certificates.filter(certificate=>certificate.published!==false).sort((a,b)=>a.sort_order-b.sort_order).map((certificate,index)=><article className="pf-certificate-entry" key={certificate.id}>
-            <span className="pf-certificate-number">{String(index+1).padStart(2,'0')}</span>
-            <div className="pf-certificate-copy">
-              <span className="pf-certificate-issuer">{certificate.issuer || t('Certificação')}</span>
-              <h3>{t(certificate.title)}</h3>
-              {certificate.description && <p>{t(certificate.description)}</p>}
-              <div className="pf-certificate-meta">
-                {certificate.issued_at && <span>{t(certificate.issued_at)}</span>}
-                {certificate.workload && <span>{t(certificate.workload)}</span>}
-              </div>
-            </div>
-            <div className="pf-certificate-document">
-              <ProjectImageZoom src={certificate.image_url} alt={certificate.title} onError={()=>{}}/>
-              <span>{t('ABRIR CERTIFICADO')} ↗</span>
-            </div>
+        <div className="pf-certificates-topline"><span>{t('FORMAÇÃO CONTÍNUA')}</span><span>01 — {String(content.certificates.filter(certificate=>certificate.published!==false).length).padStart(2,'0')}</span></div>
+        <header className="pf-certificates-intro"><div><span className="pf-certificates-kicker">{t('CONHECIMENTO QUE SE TRANSFORMA')}</span><h2>{t('Cada conquista tem uma história.')}</h2></div><p>{t('Uma seleção de certificados que representa minha dedicação ao aprendizado e à evolução constante.')}</p></header>
+        <div className="pf-certificates-gallery">
+          {content.certificates.filter(certificate=>certificate.published!==false).sort((a,b)=>a.sort_order-b.sort_order).map((certificate,index)=><article className="pf-certificate-card" key={certificate.id}>
+            <div className="pf-certificate-art"><span className="pf-certificate-art-index">{String(index+1).padStart(2,'0')}</span><span className="pf-certificate-art-label">{t('CERTIFICADO')}</span><div className="pf-certificate-paper"><ProjectImageZoom src={certificate.image_url} alt={certificate.title} onError={()=>{}}/></div><span className="pf-certificate-art-orbit" aria-hidden="true"/></div>
+            <div className="pf-certificate-info"><span className="pf-certificate-issuer">{certificate.issuer || t('Certificação')}</span><h3>{t(certificate.title)}</h3>{certificate.description && <p>{t(certificate.description)}</p>}<div className="pf-certificate-meta">{certificate.issued_at && <span>{t(certificate.issued_at)}</span>}{certificate.workload && <span>{t(certificate.workload)}</span>}</div><div className="pf-certificate-card-footer"><span>{t('FORMAÇÃO & DESENVOLVIMENTO')}</span><span aria-hidden="true">↗</span></div></div>
           </article>)}
         </div>
-        <p className="pf-certificates-footnote"><span>✳</span>{t('Aprender é um processo contínuo — este arquivo reúne algumas das etapas dessa jornada.')}</p>
+        <footer className="pf-certificates-bottom"><span>✳</span><p>{t('O aprendizado não termina em um certificado. Ele continua em cada projeto, desafio e nova experiência.')}</p></footer>
       </section>}
       <section className="pf-stack" id="habilidades"><h2>{t('Stack técnica')}</h2><div>{stack.map(([name,slug])=><div className="pf-tech" key={name}><img src={`/tech/${slug}.svg`} alt="" width="38" height="38" loading="lazy"/><span>{name}</span></div>)}</div></section>
       <section className="pf-academic" id="formacao"><div><h2>{t('Trajetória acadêmica')}</h2><h3>{t('Engenharia de Software')}</h3><p>UniSenaiPR · Londrina</p></div><dl><div><dt>{t('Ingresso')}</dt><dd>{t('Julho de 2021')}</dd></div><div><dt>{t('Conclusão')}</dt><dd>{t('Agosto de 2026')}</dd></div></dl><figure className="pf-campus"><img src="https://unisenaipr.com.br/documents/13408686/13604051/unisenai-campus-londrina%20%285%29%20%281%29-10638643.jpg/06fdb88d-851c-9950-f9a1-6b9a06c1fcc0?download=true" alt="Campus UniSenai PR em Londrina" loading="lazy" decoding="async" width="800" height="500"/><figcaption><span>UniSenai PR</span><a href="https://unisenaipr.com.br/campus-e-polos" target="_blank" rel="noreferrer">Campus Londrina · Foto institucional</a></figcaption></figure></section>
