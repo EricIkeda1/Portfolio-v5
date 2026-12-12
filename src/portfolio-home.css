@@ -462,3 +462,79 @@
   overflow-wrap: anywhere;
   word-break: normal;
 }
+
+
+/* Mobile dialog overflow fix: keep the existing visual style, constrain the dialog itself. */
+@media (max-width: 760px) {
+  .pf-dialog:has(.pf-detail-media)[open] {
+    position: fixed;
+    inset: 8px;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: calc(100dvh - 16px);
+    margin: 0;
+    padding: 52px 14px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    overflow-x: clip;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  .pf-dialog:has(.pf-detail-media) > .pf-detail-media,
+  .pf-dialog:has(.pf-detail-media) > .pf-dialog-copy {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .pf-dialog:has(.pf-detail-media) .pf-dialog-copy {
+    padding: 0;
+    overflow: visible;
+  }
+
+  .pf-dialog:has(.pf-detail-media) .pf-dialog-copy h2 {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(1.55rem, 7.2vw, 2rem);
+    line-height: 1.14;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .pf-dialog:has(.pf-detail-media) .pf-dialog-copy p,
+  .pf-dialog:has(.pf-detail-media) .pf-dialog-copy ul,
+  .pf-dialog:has(.pf-detail-media) .pf-tags {
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .pf-dialog .pf-detail-media,
+  .pf-dialog .pf-detail-media-track,
+  .pf-dialog .pf-detail-media-slide,
+  .pf-dialog .pf-real-preview,
+  .pf-dialog .pf-image-tools,
+  .pf-dialog .pf-image-open {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .pf-dialog .pf-detail-media-slide .pf-real-preview,
+  .pf-dialog .pf-detail-video {
+    height: clamp(210px, 40dvh, 340px);
+    max-height: 40dvh;
+    padding: 10px;
+  }
+}
