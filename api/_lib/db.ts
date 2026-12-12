@@ -93,6 +93,23 @@ async function createSchema() {
     )
   `
 
+  await sql`
+    CREATE TABLE IF NOT EXISTS portfolio_certificates (
+      id SERIAL PRIMARY KEY,
+      title TEXT NOT NULL,
+      issuer TEXT NOT NULL DEFAULT '',
+      description TEXT NOT NULL DEFAULT '',
+      issued_at TEXT NOT NULL DEFAULT '',
+      workload TEXT NOT NULL DEFAULT '',
+      image_url TEXT NOT NULL,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      published BOOLEAN NOT NULL DEFAULT true,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )
+  `
+  await sql`CREATE INDEX IF NOT EXISTS idx_portfolio_certificates_sort ON portfolio_certificates (sort_order, id)`
+
   await sql`CREATE INDEX IF NOT EXISTS idx_portfolio_projects_sort ON portfolio_projects (sort_order, id)`
 
   const insertedSettings = await sql`
@@ -176,6 +193,9 @@ export async function readPortfolioContent(includeUnpublished = false) {
   const projects = includeUnpublished
     ? await sql`SELECT * FROM portfolio_projects ORDER BY sort_order ASC, id ASC`
     : await sql`SELECT * FROM portfolio_projects WHERE published = true ORDER BY sort_order ASC, id ASC`
+  const certificates = includeUnpublished
+    ? await sql`SELECT * FROM portfolio_certificates ORDER BY sort_order ASC, id ASC`
+    : await sql`SELECT * FROM portfolio_certificates WHERE published = true ORDER BY sort_order ASC, id ASC`
 
   const settings = settingsRows[0] ?? {}
   return {
@@ -188,5 +208,21 @@ export async function readPortfolioContent(includeUnpublished = false) {
     resume_url: String(settings.resume_url ?? DEFAULT_RESUME_URL),
     updated_at: settings.updated_at ? String(settings.updated_at) : '',
     projects: projects.map((row) => normalizeProject(row as Record<string, unknown>)),
+    certificates: certificates.map((row) => normalizeCertificate(row as Record<string, unknown>)),
+  }
+}
+
+
+export function normalizeCertificate(row: Record<string, unknown>) {
+  return {
+    id: Number(row.id),
+    title: String(row.title ?? ''),
+    issuer: String(row.issuer ?? ''),
+    description: String(row.description ?? ''),
+    issued_at: String(row.issued_at ?? ''),
+    workload: String(row.workload ?? ''),
+    image_url: String(row.image_url ?? ''),
+    sort_order: Number(row.sort_order ?? 0),
+    published: row.published !== false,
   }
 }
