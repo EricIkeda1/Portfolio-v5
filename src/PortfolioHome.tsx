@@ -227,7 +227,7 @@ function PortfolioView(){
               <span className="pf-certificate-issuer">{certificate.issuer}</span>
               <h3>{t(certificate.title)}</h3>
               <p>{t(certificate.detail)}</p>
-              <span className="pf-certificate-open">{t('Visualizar certificado')} <span aria-hidden="true">↗</span></span>
+              <span className="pf-certificate-open">{t('Visualizar certificado')}</span>
             </div>
           </article>)}
         </div>
