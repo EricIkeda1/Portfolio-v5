@@ -1,4 +1,4 @@
-import { normalizePortfolioContent, type PortfolioContent, type PortfolioProject } from '@/lib/portfolio'
+import { normalizePortfolioContent, type PortfolioContent, type PortfolioProject, type PortfolioCertificate } from '@/lib/portfolio'
 
 type ApiErrorBody = { error?: string }
 
@@ -144,4 +144,22 @@ export function announcePortfolioUpdate() {
   } catch {
     // BroadcastChannel pode não existir em navegadores muito antigos.
   }
+}
+
+export function createAdminCertificate(certificate: Omit<PortfolioCertificate, 'id'>) {
+  return request<PortfolioCertificate>('/api/admin-certificates', {
+    method: 'POST',
+    body: JSON.stringify(certificate),
+  })
+}
+
+export function updateAdminCertificate(certificate: PortfolioCertificate) {
+  return request<PortfolioCertificate>('/api/admin-certificates', {
+    method: 'PUT',
+    body: JSON.stringify(certificate),
+  })
+}
+
+export function deleteAdminCertificate(id: number) {
+  return request<{ ok: true }>(`/api/admin-certificates?id=${encodeURIComponent(id)}`, { method: 'DELETE' })
 }
