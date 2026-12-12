@@ -949,3 +949,26 @@ a {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+
+/* Certificates admin editor */
+.admin-certificate-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:24px}
+.admin-certificate-published{display:flex!important;align-items:center;gap:10px}
+.admin-certificate-published input{width:18px;height:18px;accent-color:var(--admin-accent,#8b6d4d)}
+.admin-certificate-published span{font-weight:650}
+.admin-certificate-preview{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--admin-border,#e6e0d8);border-radius:16px;background:var(--admin-surface,#fff)}
+.admin-certificate-preview>span{font-size:10px;font-weight:800;letter-spacing:.12em;opacity:.65}
+.admin-certificate-preview img{width:100%;height:220px;object-fit:contain;background:#f3f1ed;border-radius:10px}
+.admin-certificate-list{margin-top:22px}
+.admin-certificate-items{display:grid;gap:12px}
+.admin-certificate-item{display:flex;align-items:center;gap:16px;min-width:0;padding:12px;border:1px solid var(--admin-border,#e6e0d8);border-radius:16px}
+.admin-certificate-item>img{width:104px;height:76px;flex:0 0 104px;object-fit:contain;background:#f3f1ed;border-radius:9px}
+.admin-certificate-item-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.admin-certificate-item-copy strong{overflow-wrap:anywhere}
+.admin-certificate-item-copy>span{font-size:12px;opacity:.7;overflow-wrap:anywhere}
+.admin-certificate-item-copy small{font-size:11px;font-weight:750}
+.admin-certificate-item-copy small.is-published{color:#27845d}
+.admin-certificate-item-copy small.is-hidden{color:#a16a37}
+.admin-certificate-item-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-danger-action{color:#b44747!important}
+@media(max-width:760px){.admin-certificate-form{grid-template-columns:minmax(0,1fr)}.admin-certificate-item{align-items:flex-start;flex-wrap:wrap}.admin-certificate-item>img{width:84px;height:68px;flex-basis:84px}.admin-certificate-item-actions{width:100%;justify-content:flex-end}}
