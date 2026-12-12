@@ -191,5 +191,18 @@
   "Uma avaliação por IP. Depois do envio, a nota não pode ser alterada. O IP é convertido em um identificador protegido; não guardamos o endereço em texto.": "One rating per IP. Once submitted, the rating cannot be changed. The IP is converted into a protected identifier; we do not store the address in plain text.",
   "Desenvolvedor mobile": "Mobile developer",
   "Desenvolvedor full stack": "Full-stack developer",
-  "Desenvolvedor back-end": "Back-end developer"
+  "Desenvolvedor back-end": "Back-end developer",
+  "Certificados": "Certificates",
+  "Aprendizado contínuo e evolução profissional.": "Continuous learning and professional growth.",
+  "Visualizar certificado": "View certificate",
+  "Itaú — Java com Inteligência Artificial": "Itaú — Java with Artificial Intelligence",
+  "Desenvolvimento Web Completo": "Complete Web Development",
+  "20 cursos + 20 projetos · 119,5 horas · Agosto de 2024": "20 courses + 20 projects · 119.5 hours · August 2024",
+  "Metodologias Ágeis para Desenvolvimento de Software": "Agile Methodologies for Software Development",
+  "Metodologia de Pesquisa e Redação Científica": "Research Methodology and Scientific Writing",
+  "100 horas/aula · Agosto de 2024": "100 academic hours · August 2024",
+  "Engenharia de Prompt para Engenheiros de Software": "Prompt Engineering for Software Engineers",
+  "45 horas · Dezembro de 2026": "45 hours · December 2026",
+  "40 horas · Agosto de 2024": "40 hours · August 2024",
+  "Março de 2026": "March 2026"
 }
