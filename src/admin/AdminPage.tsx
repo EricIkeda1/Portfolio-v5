@@ -157,7 +157,7 @@ function Overview({ content, onNavigate }: { content: PortfolioContent; onNaviga
   const published = content.projects.filter((project) => project.published !== false)
   const cards = [
     { label: 'Projetos publicados', value: published.length.toString().padStart(2, '0'), helper: 'Vindos do Neon', icon: 'projects' as IconName },
-    { label: 'Seções conectadas', value: '03', helper: 'Perfil, projetos e contato', icon: 'edit' as IconName },
+    { label: 'Seções conectadas', value: '04', helper: 'Perfil, projetos, certificados e contato', icon: 'edit' as IconName },
     { label: 'Status do banco', value: 'ON', helper: 'Conteúdo dinâmico', icon: 'external' as IconName },
   ]
 
@@ -176,6 +176,7 @@ function Overview({ content, onNavigate }: { content: PortfolioContent; onNaviga
           <div className="admin-quick-list">
             <button onClick={() => onNavigate('profile')}><span className="admin-quick-icon"><Icon name="profile"/></span><span><strong>Quem sou eu</strong><small>Texto e imagem do perfil</small></span></button>
             <button onClick={() => onNavigate('projects')}><span className="admin-quick-icon"><Icon name="projects"/></span><span><strong>Projetos em destaque</strong><small>Adicionar, editar e excluir</small></span></button>
+            <button onClick={() => onNavigate('certificates')}><span className="admin-quick-icon"><Icon name="certificates"/></span><span><strong>Certificados</strong><small>Gerenciar certificados publicados</small></span></button>
             <button onClick={() => onNavigate('contact')}><span className="admin-quick-icon"><Icon name="contact"/></span><span><strong>Informações de contato</strong><small>WhatsApp, e-mail, GitHub e LinkedIn</small></span></button>
           </div>
         </section>
