@@ -12,7 +12,7 @@ export interface PortfolioProject {
   published?: boolean
 }
 
-export interface PortfolioContent {
+export interface PortfolioCertificate {\n  id: number\n  title: string\n  issuer: string\n  description: string\n  issued_at: string\n  workload: string\n  image_url: string\n  sort_order: number\n  published?: boolean\n}\n\nexport interface PortfolioContent {
   about_text: string
   profile_image_url: string
   whatsapp: string
@@ -146,6 +146,6 @@ export function normalizePortfolioContent(value: unknown): PortfolioContent {
       typeof raw.updated_at === 'string'
         ? raw.updated_at
         : '',
-    projects: Array.isArray(raw.projects) ? raw.projects : DEFAULT_CONTENT.projects,
+    projects: Array.isArray(raw.projects) ? raw.projects : DEFAULT_CONTENT.projects,\n    certificates: Array.isArray(raw.certificates) ? raw.certificates as PortfolioCertificate[] : [],
   }
 }
