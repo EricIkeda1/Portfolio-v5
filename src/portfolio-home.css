@@ -383,3 +383,82 @@
 .pf-home[data-theme=dark] .pf-hero-linkedin svg{color:#80baff}
 @media(max-width:420px){.pf-hero-actions{gap:6px}.pf-hero-actions :is(.pf-button,.pf-hero-social){padding-inline:10px;gap:6px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.pf-hero-actions a{transition:none}}
+
+
+/* Correção pontual de responsividade dos detalhes: preserva a identidade visual atual. */
+.pf-home,
+.pf-home * { min-width: 0; }
+
+.pf-dialog {
+  max-width: calc(100vw - 24px);
+  overflow-x: hidden;
+}
+
+.pf-dialog:has(.pf-detail-media) {
+  width: min(1060px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.pf-dialog:has(.pf-detail-media) .pf-dialog-copy,
+.pf-dialog:has(.pf-detail-media) .pf-dialog-copy h2,
+.pf-dialog:has(.pf-detail-media) .pf-dialog-copy p,
+.pf-dialog:has(.pf-detail-media) .pf-dialog-copy li {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.pf-dialog .pf-detail-media,
+.pf-dialog .pf-detail-media-track,
+.pf-dialog .pf-detail-media-slide,
+.pf-dialog .pf-real-preview,
+.pf-dialog .pf-image-tools,
+.pf-dialog .pf-image-open {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pf-dialog .pf-detail-media-slide .pf-real-preview {
+  width: 100%;
+  overflow: hidden;
+}
+
+.pf-dialog .pf-image-open img {
+  max-width: 100%;
+  object-fit: contain !important;
+}
+
+@media (max-width: 760px) {
+  .pf-dialog:has(.pf-detail-media)[open] {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 14px;
+  }
+
+  .pf-dialog:has(.pf-detail-media) .pf-dialog-copy h2 {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+    line-height: 1.16;
+    overflow-wrap: anywhere;
+  }
+
+  .pf-dialog .pf-detail-media-slide .pf-real-preview,
+  .pf-dialog .pf-detail-video {
+    width: 100%;
+    height: clamp(210px, 42dvh, 360px);
+    max-height: 42dvh;
+    padding: 10px;
+  }
+
+  .pf-dialog .pf-detail-media-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Títulos de projeto do próprio portfólio também podem quebrar em telas menores. */
+.pf-project-info h3 {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
