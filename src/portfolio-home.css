@@ -721,3 +721,23 @@
 @media(max-width:760px){.pf-certificates{margin:46px -16px;padding:30px 18px}.pf-certificates-heading{align-items:flex-start}.pf-certificates-emblem{width:70px;height:60px;font-size:42px}.pf-certificates-heading p{font-size:12px}.pf-certificate-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pf-certificate-tile{padding:7px}.pf-certificate-thumb{height:90px}.pf-certificate-tile-title strong{font-size:10px}.pf-certificate-tile-meta{gap:7px;font-size:8px}.pf-certificate-viewer{width:calc(100vw - 14px);height:calc(100dvh - 14px)}.pf-viewer-header{gap:7px;padding:9px}.pf-viewer-heading strong{font-size:12px}.pf-viewer-heading span{font-size:9px}.pf-viewer-download{font-size:9px;padding:7px}.pf-viewer-stage{padding:12px 34px}.pf-viewer-controls{gap:8px}.pf-viewer-fullscreen{flex:none}}
 @media(max-width:380px){.pf-certificate-grid{grid-template-columns:1fr}.pf-certificate-thumb{height:125px}.pf-certificates-emblem{display:none}}
 @media(prefers-reduced-motion:reduce){.pf-certificate-tile,.pf-certificate-filters button{transition:none}.pf-certificate-tile:hover{transform:none}}
+
+
+/* Full-bleed certificate section: background spans the entire viewport. */
+.pf-home .pf-certificates{
+  position:relative;
+  width:100vw;
+  max-width:none;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+  padding-left:max(24px,calc((100vw - 1120px)/2));
+  padding-right:max(24px,calc((100vw - 1120px)/2));
+  border-radius:0;
+  overflow:hidden;
+}
+.pf-home .pf-certificates-heading,
+.pf-home .pf-certificate-filters,
+.pf-home .pf-certificate-grid{position:relative;z-index:1}
+@media(max-width:760px){
+ .pf-home .pf-certificates{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:18px;padding-right:18px}
+}
