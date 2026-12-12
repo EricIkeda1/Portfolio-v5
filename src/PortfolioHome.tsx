@@ -9,7 +9,7 @@ import PortfolioJourney from './components/PortfolioJourney'
 import PortfolioRating from './components/PortfolioRating'
 import ContactForm from './components/ContactForm'
 import ScrollProgress from './components/ScrollProgress'
-import type { PortfolioProject } from './lib/portfolio'
+import type { PortfolioCertificate, PortfolioProject } from './lib/portfolio'
 import './portfolio-home.css'
 import { usePortfolioMotion } from './usePortfolioMotion'
 
@@ -161,6 +161,32 @@ function GitHubNumbers({ github }: { github: string }) {
   },[github])
   return <div className="pf-numbers"><h2>{t('Números reais')}</h2><div className="pf-stats"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.69-1.46-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v3c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg></a><div><span>{t('Repositórios públicos')}</span><AnimatedNumber value={stats?.repos}/></div><div><span>{t('Linguagens principais')}</span><AnimatedNumber value={stats?.languages}/></div></div><small>{t('Dados públicos do GitHub. As contagens aparecem quando disponíveis.')}</small></div>
 }
+
+function CertificateShowcase({ certificates }: { certificates: PortfolioCertificate[] }) {
+ const {t}=useTranslation()
+ const items=certificates.filter(x=>x.published!==false).sort((x,y)=>x.sort_order-y.sort_order)
+ const [selected,setSelected]=useState<number|null>(null)
+ const [zoom,setZoom]=useState(100)
+ const dialog=useRef<HTMLDialogElement>(null)
+ const index=items.findIndex(x=>x.id===selected)
+ const current=items[index]
+ useEffect(()=>{if(current){dialog.current?.showModal();const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old}}},[selected])
+ const close=()=>{dialog.current?.close();setSelected(null);setZoom(100)}
+ const move=(n:number)=>{setSelected(items[(index+n+items.length)%items.length].id);setZoom(100)}
+ if(!items.length)return null
+ return <section className="pf-certificates" id="certificados">
+  <header className="pf-certificates-heading"><div><span className="pf-certificates-kicker">{t('FORMAÇÃO CONTÍNUA')}</span><h2>{t('Certificados')}</h2><p>{t('Cursos e conquistas que fazem parte da minha jornada.')}</p></div><span className="pf-certificates-count">{items.length} {t('CERTIFICADOS')}</span></header>
+  <div className="pf-certificates-layout"><div className="pf-certificate-list">{items.map((x,i)=><button className="pf-certificate-row" key={x.id} onClick={()=>{setSelected(x.id);setZoom(100)}}><span className="pf-certificate-brand">{(x.issuer||'CERT').slice(0,5)}</span><span className="pf-certificate-row-copy"><strong>{t(x.title)}</strong><small>{x.issuer||t('Certificação')}</small><span className="pf-certificate-row-meta">{x.issued_at}{x.workload?' · '+x.workload:''}</span></span><span className="pf-certificate-row-open">↗</span></button>)}</div>
+   <aside className="pf-certificate-prompt"><span className="pf-certificate-prompt-icon">✳</span><strong>{t('Aprendizado em movimento')}</strong><p>{t('Selecione um certificado para visualizar o documento em detalhes.')}</p><span className="pf-certificate-prompt-total">{items.length} <small>{t('documentos')}</small></span></aside>
+  </div>
+  <dialog ref={dialog} className="pf-certificate-viewer" onCancel={close} onClick={e=>{if(e.target===e.currentTarget)close()}}>{current&&<>
+   <header className="pf-viewer-header"><span className="pf-viewer-brand">{(current.issuer||'C').slice(0,2)}</span><div className="pf-viewer-heading"><strong>{t(current.title)}</strong><span>{current.issuer}{current.workload?' • '+current.workload:''}{current.issued_at?' • '+current.issued_at:''}</span></div><button onClick={()=>window.open(current.image_url,'_blank','noopener,noreferrer')} aria-label={t('Abrir original')}>↗</button><button onClick={close} aria-label={t('Fechar')}>×</button></header>
+   <div className="pf-viewer-stage"><button className="pf-viewer-arrow pf-viewer-prev" onClick={()=>move(-1)} aria-label={t('Anterior')}>‹</button><div className="pf-viewer-document"><img src={current.image_url} alt={t(current.title)} style={{width:zoom+'%'}}/></div><button className="pf-viewer-arrow pf-viewer-next" onClick={()=>move(1)} aria-label={t('Próximo')}>›</button></div>
+   <div className="pf-viewer-controls"><span className="pf-viewer-pages">{index+1} / {items.length}</span><div className="pf-viewer-zoom"><button onClick={()=>setZoom(v=>Math.max(50,v-10))}>−</button><span>{zoom}%</span><button onClick={()=>setZoom(v=>Math.min(200,v+10))}>＋</button></div></div>
+   <footer className="pf-viewer-footer"><a href={current.image_url} download target="_blank" rel="noreferrer">↓ {t('Baixar certificado')}</a><a href={current.image_url} target="_blank" rel="noreferrer">↗ {t('Abrir original')}</a></footer>
+  </>}</dialog>
+ </section>
+}
 function PortfolioView(){
   const {content}=usePortfolioContent(); const {t}=useTranslation()
   const [journeyXp, setJourneyXp] = useState(0)
@@ -207,17 +233,7 @@ function PortfolioView(){
       <PortfolioJourney onProgress={setJourneyXp}/>
       <section className="pf-about-row" id="sobre"><div className="pf-about"><img className="pf-about-photo" src="/api/profile-image?size=avatar" alt="Eric Ikeda" width="160" height="160" loading="eager" decoding="async"/><h2>{t('Sobre')}</h2><p>{t('Sou de Ibiporã, PR. Crio interfaces web e mobile com React, TypeScript e Flutter.')}</p><details><summary>{t('Mais sobre meu trabalho')}</summary>{content.about_text.split(/\n\s*\n/).map((paragraph,i)=><p key={i}>{t(paragraph)}</p>)}</details><span className="pf-signature" aria-label="Eric">Eric.</span></div><GitHubNumbers github={content.github}/></section>
       <section className="pf-projects" id="experiencia"><div className="pf-section-title"><h2>{t('Projetos')}</h2><span>{t('Ideias que viraram experiências.')}</span></div><ProjectCarousel count={projects.length}>{projects.map(project=><button className="pf-project-card" key={project.id} onClick={()=>{setSelected(project);window.dispatchEvent(new Event('portfolio-project-open'))}}><ProjectPreview project={project}/><div className="pf-project-info"><div><h3>{project.name}</h3><p>{t(project.type)}{project.tags.length ? ` · ${project.tags.slice(0,2).join(' / ')}`:''}</p></div><span className="pf-project-plus" aria-hidden="true">+</span></div></button>)}</ProjectCarousel>{!projects.length&&<p>{t('Nenhum projeto cadastrado.')}</p>}</section>
-      {content.certificates.some(certificate=>certificate.published!==false) && <section className="pf-certificates" id="certificados">
-        <div className="pf-certificates-topline"><span>{t('FORMAÇÃO CONTÍNUA')}</span><span>01 — {String(content.certificates.filter(certificate=>certificate.published!==false).length).padStart(2,'0')}</span></div>
-        <header className="pf-certificates-intro"><div><span className="pf-certificates-kicker">{t('CONHECIMENTO QUE SE TRANSFORMA')}</span><h2>{t('Cada conquista tem uma história.')}</h2></div><p>{t('Uma seleção de certificados que representa minha dedicação ao aprendizado e à evolução constante.')}</p></header>
-        <div className="pf-certificates-gallery">
-          {content.certificates.filter(certificate=>certificate.published!==false).sort((a,b)=>a.sort_order-b.sort_order).map((certificate,index)=><article className="pf-certificate-card" key={certificate.id}>
-            <div className="pf-certificate-art"><span className="pf-certificate-art-index">{String(index+1).padStart(2,'0')}</span><span className="pf-certificate-art-label">{t('CERTIFICADO')}</span><div className="pf-certificate-paper"><ProjectImageZoom src={certificate.image_url} alt={certificate.title} onError={()=>{}}/></div><span className="pf-certificate-art-orbit" aria-hidden="true"/></div>
-            <div className="pf-certificate-info"><span className="pf-certificate-issuer">{certificate.issuer || t('Certificação')}</span><h3>{t(certificate.title)}</h3>{certificate.description && <p>{t(certificate.description)}</p>}<div className="pf-certificate-meta">{certificate.issued_at && <span>{t(certificate.issued_at)}</span>}{certificate.workload && <span>{t(certificate.workload)}</span>}</div><div className="pf-certificate-card-footer"><span>{t('FORMAÇÃO & DESENVOLVIMENTO')}</span><span aria-hidden="true">↗</span></div></div>
-          </article>)}
-        </div>
-        <footer className="pf-certificates-bottom"><span>✳</span><p>{t('O aprendizado não termina em um certificado. Ele continua em cada projeto, desafio e nova experiência.')}</p></footer>
-      </section>}
+      <CertificateShowcase certificates={content.certificates}/>
       <section className="pf-stack" id="habilidades"><h2>{t('Stack técnica')}</h2><div>{stack.map(([name,slug])=><div className="pf-tech" key={name}><img src={`/tech/${slug}.svg`} alt="" width="38" height="38" loading="lazy"/><span>{name}</span></div>)}</div></section>
       <section className="pf-academic" id="formacao"><div><h2>{t('Trajetória acadêmica')}</h2><h3>{t('Engenharia de Software')}</h3><p>UniSenaiPR · Londrina</p></div><dl><div><dt>{t('Ingresso')}</dt><dd>{t('Julho de 2021')}</dd></div><div><dt>{t('Conclusão')}</dt><dd>{t('Agosto de 2026')}</dd></div></dl><figure className="pf-campus"><img src="https://unisenaipr.com.br/documents/13408686/13604051/unisenai-campus-londrina%20%285%29%20%281%29-10638643.jpg/06fdb88d-851c-9950-f9a1-6b9a06c1fcc0?download=true" alt="Campus UniSenai PR em Londrina" loading="lazy" decoding="async" width="800" height="500"/><figcaption><span>UniSenai PR</span><a href="https://unisenaipr.com.br/campus-e-polos" target="_blank" rel="noreferrer">Campus Londrina · Foto institucional</a></figcaption></figure></section>
       <section className="pf-evolution" id="evolucao"><h2>{t('Evolução do portfólio')}</h2><p className="pf-evolution-intro">{t('Cada versão, um novo olhar. Explore essa evolução.')}</p><ol>{versions.map((url,i)=><li key={url}><a href={url} target={i<4?'_blank':undefined} rel={i<4?'noreferrer':undefined} aria-label={`${t('Portfólio')} V${i+1}`}><div className={`pf-version-preview pf-version-${i}`} aria-hidden="true"><header><span/><span/><span/></header><i/><div><b/><b/><b/></div><em>Eric Ikeda</em></div><span className="pf-version-dot"/><strong>V{i+1}</strong><span className="pf-version-invite">{t(i===4?'Você está aqui':'Explorar versão')}</span>{i===4&&<small>{t('Atual')}</small>}</a></li>)}</ol></section>
