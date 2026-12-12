@@ -18,12 +18,14 @@ import { DEFAULT_CONTENT, type PortfolioContent, type PortfolioProject } from '@
 import ProtectedLogo from '@/components/ProtectedLogo'
 import MessagesInbox from './MessagesInbox'
 import ProfileImagePreview from './ProfileImagePreview'
+import CertificatesEditor from './CertificatesEditor'
 
 type IconName =
   | 'install'
   | 'dashboard'
   | 'profile'
   | 'projects'
+  | 'certificates'
   | 'contact'
   | 'settings'
   | 'logout'
@@ -56,6 +58,7 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
     dashboard: <><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></>,
     profile: <><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4.2 3.3-6.3 7.5-6.3s6.7 2.1 7.5 6.3"/></>,
     projects: <><path d="M4 7.5h6l1.7 2H20v9.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7.5V5a2 2 0 0 1 2-2h4l1.5 2H18a2 2 0 0 1 2 2v2.5"/></>,
+    certificates: <><path d="M12 3 14.7 5l3.3.2.2 3.3 2 2.5-2 2.7-.2 3.3-3.3.2-2.7 2-2.7-2-3.3-.2-.2-3.3-2-2.7 2-2.5.2-3.3 3.3-.2z"/><circle cx="12" cy="10.5" r="3"/><path d="m9.5 15-1 6 3.5-2 3.5 2-1-6"/></>,
     contact: <><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></>,
     settings: <><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2H10V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1z"/></>,
     logout: <><path d="M10 5H5v14h5"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/></>,
@@ -132,6 +135,7 @@ const navigation = [
   { id: 'overview', label: 'Visão geral', icon: 'dashboard' as IconName },
   { id: 'profile', label: 'Quem sou eu', icon: 'profile' as IconName },
   { id: 'projects', label: 'Projetos', icon: 'projects' as IconName },
+  { id: 'certificates', label: 'Certificados', icon: 'certificates' as IconName },
   { id: 'contact', label: 'Contato', icon: 'contact' as IconName },
   { id: 'personal-messages', label: 'Recados pessoais', icon: 'contact' as IconName },
   { id: 'ratings', label: 'Avaliações', icon: 'contact' as IconName },
@@ -501,6 +505,7 @@ function Dashboard({ user, onUserUpdated, onLogout, installation }: { installati
     }
   }
   const updateProjects = (projects: PortfolioProject[]) => setContent((current) => ({ ...current, projects }))
+  const updateCertificates = (certificates: PortfolioContent['certificates']) => setContent((current) => ({ ...current, certificates }))
 
   return (
     <div className={`admin-app-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
@@ -521,6 +526,7 @@ function Dashboard({ user, onUserUpdated, onLogout, installation }: { installati
           {!loading && !loadError && active === 'overview' && <Overview content={content} onNavigate={navigate} />}
           {!loading && !loadError && active === 'profile' && <ProfileEditor content={content} onUpdated={setContent} />}
           {!loading && !loadError && active === 'projects' && <ProjectsEditor projects={content.projects} onProjectsChange={updateProjects} />}
+          {!loading && !loadError && active === 'certificates' && <CertificatesEditor certificates={content.certificates} onChange={updateCertificates} />}
           {!loading && !loadError && active === 'contact' && <ContactEditor content={content} onUpdated={setContent} />}
           {!loading && !loadError && active === 'ratings' && <RatingsPanel/>}
           {!loading && !loadError && active === 'messages' && <MessagesInbox key="portfolio" source="portfolio" />}
