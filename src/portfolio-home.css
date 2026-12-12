@@ -538,3 +538,31 @@
     padding: 10px;
   }
 }
+
+
+/* Long project names must wrap onto the next line instead of widening the dialog. */
+.pf-dialog .pf-dialog-copy h2,
+.pf-dialog:has(.pf-detail-media) .pf-dialog-copy h2 {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  hyphens: auto;
+  text-overflow: clip;
+}
+
+@media (max-width: 760px) {
+  .pf-dialog .pf-dialog-copy,
+  .pf-dialog .pf-dialog-copy > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .pf-dialog .pf-dialog-copy h2 {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    line-height: 1.12;
+  }
+}
