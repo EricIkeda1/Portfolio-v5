@@ -165,9 +165,12 @@ function GitHubNumbers({ github }: { github: string }) {
 function CertificateShowcase({ certificates }: { certificates: PortfolioCertificate[] }) {
  const {t}=useTranslation()
  const items=certificates.filter(x=>x.published!==false).sort((x,y)=>x.sort_order-y.sort_order)
+ const categories=['Todos',...Array.from(new Set(items.map(x=>x.issuer?.trim()).filter(Boolean) as string[]))]
+ const [category,setCategory]=useState('Todos')
  const [selected,setSelected]=useState<number|null>(null)
  const [zoom,setZoom]=useState(100)
  const dialog=useRef<HTMLDialogElement>(null)
+ const visible=category==='Todos'?items:items.filter(x=>x.issuer===category)
  const index=items.findIndex(x=>x.id===selected)
  const current=items[index]
  useEffect(()=>{if(current){if(!dialog.current?.open)dialog.current?.showModal();const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old}}},[selected])
@@ -175,15 +178,13 @@ function CertificateShowcase({ certificates }: { certificates: PortfolioCertific
  const move=(n:number)=>{setSelected(items[(index+n+items.length)%items.length].id);setZoom(100)}
  if(!items.length)return null
  return <section className="pf-certificates" id="certificados">
-  <header className="pf-certificates-heading"><div><span className="pf-certificates-kicker">{t('FORMAÇÃO CONTÍNUA')}</span><h2>{t('Certificados')}</h2><p>{t('Cursos e conquistas que fazem parte da minha jornada.')}</p></div><span className="pf-certificates-count">{items.length} {t('CERTIFICADOS')}</span></header>
-  <div className="pf-certificates-layout"><div className="pf-certificate-list">{items.map((x,i)=><button className="pf-certificate-row" key={x.id} onClick={()=>{setSelected(x.id);setZoom(100)}}><span className="pf-certificate-brand">{(x.issuer||'CERT').slice(0,5)}</span><span className="pf-certificate-row-copy"><strong>{t(x.title)}</strong><small>{x.issuer||t('Certificação')}</small><span className="pf-certificate-row-meta">{x.issued_at}{x.workload?' · '+x.workload:''}</span></span><span className="pf-certificate-row-open">↗</span></button>)}</div>
-   <aside className="pf-certificate-prompt"><span className="pf-certificate-prompt-icon">✳</span><strong>{t('Aprendizado em movimento')}</strong><p>{t('Selecione um certificado para visualizar o documento em detalhes.')}</p><span className="pf-certificate-prompt-total">{items.length} <small>{t('documentos')}</small></span></aside>
-  </div>
+  <header className="pf-certificates-heading"><div><span className="pf-certificates-kicker">✦ {t('FORMAÇÃO E APRENDIZADO')}</span><h2>{t('Certificados')}</h2><p>{t('Cursos, treinamentos e formações que complementam minha jornada como desenvolvedor.')}</p></div><div className="pf-certificates-emblem" aria-hidden="true">✧</div></header>
+  <nav className="pf-certificate-filters" aria-label={t('Filtrar certificados')}>{categories.map((name,i)=><button key={name} type="button" className={category===name?'is-active':''} onClick={()=>setCategory(name)}>{i===0?'✿': '◇'} {t(name)} <small>{name==='Todos'?items.length:items.filter(x=>x.issuer===name).length}</small></button>)}</nav>
+  <div className="pf-certificate-grid">{visible.map((x)=>{const originalIndex=items.findIndex(item=>item.id===x.id);return <button type="button" className="pf-certificate-tile" key={x.id} onClick={()=>{setSelected(x.id);setZoom(100)}}><span className="pf-certificate-thumb"><img src={x.image_url} alt="" loading="lazy"/><span className="pf-certificate-file">▣</span></span><span className="pf-certificate-tile-title"><span className="pf-certificate-brand">{(x.issuer||'CERT').slice(0,5)}</span><span><strong>{t(x.title)}</strong><small>{x.issuer||t('Certificação')}</small></span></span><span className="pf-certificate-tile-meta"><span>▢ {x.issued_at||'—'}</span><span>◷ {x.workload||'—'}</span></span><span className="pf-certificate-view-link">◉ {t('Ver certificado')} <b>↗</b></span></button>})}</div>
   <dialog ref={dialog} className="pf-certificate-viewer" onCancel={close} onClick={e=>{if(e.target===e.currentTarget)close()}}>{current&&<>
-   <header className="pf-viewer-header"><span className="pf-viewer-brand">{(current.issuer||'C').slice(0,2)}</span><div className="pf-viewer-heading"><strong>{t(current.title)}</strong><span>{current.issuer}{current.workload?' • '+current.workload:''}{current.issued_at?' • '+current.issued_at:''}</span></div><button onClick={()=>window.open(current.image_url,'_blank','noopener,noreferrer')} aria-label={t('Abrir original')}>↗</button><button onClick={close} aria-label={t('Fechar')}>×</button></header>
+   <header className="pf-viewer-header"><span className="pf-viewer-brand">{(current.issuer||'C').slice(0,2)}</span><div className="pf-viewer-heading"><strong>{t(current.title)}</strong><span>{current.issuer}{current.workload?' • '+current.workload:''}{current.issued_at?' • '+current.issued_at:''}</span></div><a className="pf-viewer-download" href={current.image_url} download target="_blank" rel="noreferrer">↓ {t('Baixar')}</a><button onClick={()=>window.open(current.image_url,'_blank','noopener,noreferrer')} aria-label={t('Abrir original')}>↗</button><button onClick={close} aria-label={t('Fechar')}>×</button></header>
    <div className="pf-viewer-stage"><button className="pf-viewer-arrow pf-viewer-prev" onClick={()=>move(-1)} aria-label={t('Anterior')}>‹</button><div className="pf-viewer-document"><img src={current.image_url} alt={t(current.title)} style={{width:zoom+'%'}}/></div><button className="pf-viewer-arrow pf-viewer-next" onClick={()=>move(1)} aria-label={t('Próximo')}>›</button></div>
-   <div className="pf-viewer-controls"><span className="pf-viewer-pages">{index+1} / {items.length}</span><div className="pf-viewer-zoom"><button onClick={()=>setZoom(v=>Math.max(50,v-10))}>−</button><span>{zoom}%</span><button onClick={()=>setZoom(v=>Math.min(200,v+10))}>＋</button></div></div>
-   <footer className="pf-viewer-footer"><a href={current.image_url} download target="_blank" rel="noreferrer">↓ {t('Baixar certificado')}</a><a href={current.image_url} target="_blank" rel="noreferrer">↗ {t('Abrir original')}</a></footer>
+   <div className="pf-viewer-controls"><span className="pf-viewer-pages">▦ {index+1} / {items.length}</span><div className="pf-viewer-zoom"><button onClick={()=>setZoom(v=>Math.max(50,v-10))}>−</button><span>{zoom}%</span><button onClick={()=>setZoom(v=>Math.min(200,v+10))}>＋</button></div><button className="pf-viewer-fullscreen" onClick={()=>dialog.current?.requestFullscreen?.()} aria-label={t('Tela cheia')}>⛶</button></div>
   </>}</dialog>
  </section>
 }
