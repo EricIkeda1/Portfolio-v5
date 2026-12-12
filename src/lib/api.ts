@@ -147,7 +147,7 @@ export function announcePortfolioUpdate() {
 }
 
 export function createAdminCertificate(certificate: Omit<PortfolioCertificate, 'id'>) {
-  return request<PortfolioCertificate>('/api/admin-certificates', {
+  return request<PortfolioCertificate>('/api/admin-content?certificates=1', {
     method: 'POST',
     body: JSON.stringify(certificate),
   })
@@ -161,5 +161,5 @@ export function updateAdminCertificate(certificate: PortfolioCertificate) {
 }
 
 export function deleteAdminCertificate(id: number) {
-  return request<{ ok: true }>(`/api/admin-certificates?id=${encodeURIComponent(id)}`, { method: 'DELETE' })
+  return request<{ ok: true }>(`/api/admin-content?certificates=1&id=${encodeURIComponent(id)}`, { method: 'DELETE' })
 }
