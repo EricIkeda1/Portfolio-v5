@@ -999,3 +999,41 @@
  .pf-home main.pf-content>.pf-certificates .pf-certificate-toolbar{align-items:stretch;flex-direction:column;gap:10px}
  .pf-home main.pf-content>.pf-certificates .pf-certificate-search{width:100%;max-width:none;flex:0 0 auto;box-sizing:border-box}
 }
+
+
+/* Remove the enclosing certificate card: keep the split editorial layout directly on the section. */
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature{
+  display:grid;
+  width:100%;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(34px,5vw,76px);
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-image{
+  min-height:clamp(340px,34vw,490px);
+  border-radius:22px;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-info{
+  padding:30px 0;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-footer{
+  grid-column:1/-1;
+  margin-top:8px;
+  border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);
+  padding:10px 0 0;
+}
+.pf-home[data-theme=dark] .pf-home main.pf-content>.pf-certificates .pf-certificate-feature{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+@media(max-width:800px){
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-feature{grid-template-columns:1fr;gap:18px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-feature-info{padding:12px 4px 24px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-feature-image{min-height:270px}
+}
