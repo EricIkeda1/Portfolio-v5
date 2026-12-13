@@ -905,3 +905,24 @@
 .pf-home[data-theme=dark] .pf-certificate-feature-arrows button{background:#ffffff0d;border-color:#ffffff2c;color:#e6d5c3}.pf-home[data-theme=dark] .pf-certificate-feature-arrows button:hover{background:#a27b57;color:white}
 @media(max-width:800px){.pf-home main.pf-content>.pf-certificates{padding:48px 22px}.pf-certificate-feature{grid-template-columns:1fr;gap:0}.pf-certificate-feature-image{min-height:270px}.pf-certificate-feature-info{padding:25px 18px 28px}.pf-certificate-feature-info h3{font-size:34px}.pf-certificate-feature-footer{gap:12px}.pf-certificate-dots{gap:7px}.pf-certificate-dots button{width:12px}.pf-certificate-dots button.is-active{width:23px}}
 @media(max-width:560px){.pf-home main.pf-content>.pf-certificates{padding:40px 16px}.pf-certificates-heading{align-items:flex-start;margin-bottom:18px}.pf-certificates-heading h2{font-size:30px}.pf-certificates-heading p{font-size:13px;line-height:1.5}.pf-certificates-total{padding:8px 10px;font-size:11px}.pf-certificate-toolbar{align-items:stretch;flex-direction:column;gap:10px}.pf-certificate-filters{max-width:100%}.pf-certificate-filters button{padding:9px 13px;font-size:12px}.pf-certificate-search{width:100%;box-sizing:border-box}.pf-certificate-search input{height:43px}.pf-certificate-feature{padding:8px 8px 0;border-radius:19px}.pf-certificate-feature-image{min-height:210px;padding:14px}.pf-certificate-feature-image img{max-height:235px}.pf-certificate-feature-info{padding:20px 12px 22px}.pf-certificate-feature-info h3{font-size:29px}.pf-certificate-feature-info>p{font-size:14px;margin:13px 0}.pf-certificate-feature-meta{font-size:12px;gap:14px}.pf-certificate-details{margin-top:20px;font-size:14px}.pf-certificate-feature-footer{min-height:60px;padding:0 3px;gap:8px}.pf-certificate-feature-footer>span{font-size:11px}.pf-certificate-feature-footer>span strong{font-size:16px}.pf-certificate-dots{gap:5px}.pf-certificate-dots button{width:8px;height:5px}.pf-certificate-dots button.is-active{width:17px}.pf-certificate-feature-arrows{gap:5px}.pf-certificate-feature-arrows button{width:34px;height:34px;font-size:15px}}
+
+
+/* Give the certificate showcase more horizontal room on wide screens. */
+.pf-home main.pf-content>.pf-certificates{
+  padding-left:max(32px,calc((100vw - 1500px)/2));
+  padding-right:max(32px,calc((100vw - 1500px)/2));
+}
+.pf-certificates-inner{max-width:1500px}
+.pf-certificate-feature{
+  grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);
+  gap:clamp(28px,3.4vw,54px);
+}
+.pf-certificate-feature-image{min-height:390px}
+@media(max-width:800px){
+  .pf-home main.pf-content>.pf-certificates{padding-left:22px;padding-right:22px}
+  .pf-certificate-feature-image{min-height:270px}
+}
+@media(max-width:560px){
+  .pf-home main.pf-content>.pf-certificates{padding-left:16px;padding-right:16px}
+  .pf-certificate-feature-image{min-height:210px}
+}
