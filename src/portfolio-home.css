@@ -1037,3 +1037,29 @@
  .pf-home main.pf-content>.pf-certificates .pf-certificate-feature-info{padding:12px 4px 24px}
  .pf-home main.pf-content>.pf-certificates .pf-certificate-feature-image{min-height:270px}
 }
+
+
+/* Center the certificate section title and supporting description. */
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading{
+  justify-content:center;
+  text-align:center;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading>div{
+  flex:0 1 auto;
+  max-width:760px;
+  margin-inline:auto;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading h2,
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading p{
+  text-align:center;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-total{
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+}
+@media(max-width:560px){
+ .pf-home main.pf-content>.pf-certificates .pf-certificates-heading{position:relative;padding-bottom:38px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificates-total{top:auto;right:50%;bottom:0;transform:translateX(50%)}
+}
