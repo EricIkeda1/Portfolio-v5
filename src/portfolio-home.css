@@ -1118,3 +1118,13 @@
  .pf-home main.pf-content>.pf-certificates .pf-certificate-filters{width:100%;box-sizing:border-box}
  .pf-home main.pf-content>.pf-certificates .pf-certificate-filters button{min-height:42px;padding:0 15px;font-size:13px}
 }
+
+
+/* Center the segmented certificate filters within the toolbar. */
+.pf-home main.pf-content>.pf-certificates .pf-certificate-toolbar{position:relative;justify-content:center}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-filters{margin-inline:auto}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-search{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+@media(max-width:800px){
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-toolbar{justify-content:center}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-search{position:static;transform:none}
+}
