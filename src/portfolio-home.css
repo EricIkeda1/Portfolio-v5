@@ -1170,3 +1170,18 @@
   --gallery-shadow:#0006;
   background:radial-gradient(ellipse at 45% 35%,var(--gallery-glow),transparent 65%),var(--gallery-bg);
 }
+
+
+/* Reduce the bright wash in the certificates stage for a softer, warmer surface. */
+.pf-home main.pf-content>.pf-certificates{
+  --gallery-bg:#d9d2c9;
+  --gallery-glow:#c8b9a633;
+  --gallery-shadow:#51443426;
+  background:radial-gradient(ellipse at 45% 35%,var(--gallery-glow),transparent 65%),var(--gallery-bg);
+}
+.pf-home[data-theme=dark] main.pf-content>.pf-certificates{
+  --gallery-bg:#302e2a;
+  --gallery-glow:#78664a22;
+  --gallery-shadow:#0006;
+  background:radial-gradient(ellipse at 45% 35%,var(--gallery-glow),transparent 65%),var(--gallery-bg);
+}
