@@ -1130,22 +1130,23 @@
 }
 
 
-/* Keep the certificate preview backdrop clean white in both themes. */
+/* Restore the original lilac certificate preview background and dotted texture. */
 .pf-home main.pf-content>.pf-certificates .pf-certificate-feature-image{
-  background:#fff;
+  background:radial-gradient(circle at 20% 15%,#c5a8f1 0%,#e7dbf8 58%,#e2d4f0 100%);
 }
 .pf-home main.pf-content>.pf-certificates .pf-certificate-feature-image:before{
-  display:none;
+  display:block;
+  background-image:radial-gradient(#7d5dbb35 1px,transparent 1px);
+  background-size:20px 20px;
+  opacity:.55;
 }
 .pf-home main.pf-content>.pf-certificates .pf-certificate-feature-image img{
-  filter:drop-shadow(0 8px 18px #00000012);
+  filter:drop-shadow(0 16px 18px #3b2c5229);
 }
 .pf-home[data-theme=dark] main.pf-content>.pf-certificates .pf-certificate-feature-image{
-  background:#fff;
+  background:radial-gradient(circle at 20% 15%,#c5a8f1 0%,#e7dbf8 58%,#e2d4f0 100%);
 }
-
-
-
+ 
 /* Restore the previous warm beige certificates section background. */
 .pf-home main.pf-content>.pf-certificates{background:linear-gradient(135deg,#eee5d9,#e6dacf 56%,#ddd0c2);color:#302820}
 .pf-home main.pf-content>.pf-certificates:before{display:block;background:radial-gradient(circle at 82% 8%,#b69be82b,transparent 30%),radial-gradient(circle at 12% 85%,#b68a6120,transparent 34%)}
