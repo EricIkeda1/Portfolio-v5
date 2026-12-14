@@ -1144,9 +1144,3 @@
   background:#fff;
 }
 
-
-/* White background for the whole certificates section, not only its preview. */
-.pf-home main.pf-content>.pf-certificates{background:#fff}
-.pf-home main.pf-content>.pf-certificates:before{display:none}
-.pf-home[data-theme=dark] main.pf-content>.pf-certificates{background:linear-gradient(135deg,#302b25,#292621 56%,#24211d)}
-.pf-home[data-theme=dark] main.pf-content>.pf-certificates:before{display:block}
