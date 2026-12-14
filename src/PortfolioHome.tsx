@@ -189,7 +189,7 @@ function CertificateShowcase({ certificates }: { certificates: PortfolioCertific
       <button type="button" className="pf-certificate-details" onClick={()=>open(featured.id)}>{t('Ver detalhes')} <span>→</span></button>
     </div>
     <div className="pf-certificate-editorial-gallery">
-      <div className="pf-certificate-editorial-track" style={{transform:`translateX(calc(${slide} * (min(-58vw, -680px) - 18px)))`}}>
+      <div className="pf-certificate-editorial-track" style={{transform:`translateX(calc(-${slide*58}vw - ${slide*18}px))`}}>
         {visible.map((item,i)=><button type="button" key={item.id} className={`pf-certificate-editorial-document ${i===slide?'is-active':''}`} onClick={()=>{setSlide(i);if(i===slide)open(item.id)}} aria-label={t('Visualizar certificado')+': '+t(item.title)}>
           <img src={item.image_url} alt={t(item.title)} loading="lazy"/>
           <span>{t('Visualizar documento')} ↗</span>
