@@ -1144,3 +1144,10 @@
   background:#fff;
 }
 
+
+
+/* Restore the previous warm beige certificates section background. */
+.pf-home main.pf-content>.pf-certificates{background:linear-gradient(135deg,#eee5d9,#e6dacf 56%,#ddd0c2);color:#302820}
+.pf-home main.pf-content>.pf-certificates:before{display:block;background:radial-gradient(circle at 82% 8%,#b69be82b,transparent 30%),radial-gradient(circle at 12% 85%,#b68a6120,transparent 34%)}
+.pf-home[data-theme=dark] main.pf-content>.pf-certificates{background:linear-gradient(135deg,#302b25,#292621 56%,#24211d);color:#f5eee5}
+.pf-home[data-theme=dark] main.pf-content>.pf-certificates:before{display:block;background:radial-gradient(circle at 82% 8%,#9b7bd02b,transparent 30%),radial-gradient(circle at 12% 85%,#b68a6118,transparent 34%)}
