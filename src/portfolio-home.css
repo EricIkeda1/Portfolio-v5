@@ -1272,3 +1272,43 @@
 @media(max-width:460px){
   .pf-certificate-thumbnails{grid-template-columns:1fr}
 }
+
+
+/* Editorial certificate gallery inspired by the supplied horizontal showcase reference. */
+.pf-home main.pf-content>.pf-certificates{padding-top:clamp(54px,6vw,86px);padding-bottom:clamp(48px,5vw,72px)}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-inner{max-width:1500px}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading{justify-content:flex-start;text-align:left;margin:0 0 24px}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading>div{align-items:flex-start;text-align:left}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading h2{max-width:560px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(38px,5vw,64px);font-weight:400;letter-spacing:-.055em;line-height:1.02}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading p{max-width:440px;margin-top:14px;font-size:15px;line-height:1.7}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-total{margin-left:auto;align-self:flex-start}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-toolbar{justify-content:flex-start;margin:18px 0 22px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-filters{margin:0}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-search{position:static;transform:none;margin-left:auto}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature{display:grid;grid-template-columns:minmax(260px,.36fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);row-gap:18px;align-items:center;margin-top:24px;padding:0;background:transparent;border:0;box-shadow:none}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-info{grid-column:1;grid-row:1;align-self:center;padding:0 0 28px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-info h3{margin:18px 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,3.3vw,48px);font-weight:400;line-height:1.08;letter-spacing:-.045em}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-info>p{margin:22px 0;max-width:430px;font-size:15px;line-height:1.75}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-image{grid-column:2;grid-row:1;min-height:clamp(300px,32vw,430px);max-height:480px;border-radius:0;padding:20px;background:radial-gradient(circle at 20% 15%,#c5a8f1 0%,#e7dbf8 58%,#e2d4f0 100%)}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-image img{max-height:390px;filter:drop-shadow(0 14px 18px #3b2c5229)}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-footer{grid-column:2;grid-row:2;border-top:0;padding:0;min-height:52px}
+.pf-certificate-thumbnails{display:flex;gap:18px;margin:20px 0 0 calc(36% + 28px);padding:0 0 12px;border:0;overflow-x:auto;scrollbar-width:thin}
+.pf-certificate-thumbnails button{flex:0 0 clamp(150px,19vw,230px);display:block;padding:0;border:0;border-radius:0;background:transparent;text-align:left;opacity:.68}
+.pf-certificate-thumbnails button.is-active{opacity:1;background:transparent;border:0}
+.pf-certificate-thumbnails button:hover{transform:translateY(-3px)}
+.pf-certificate-thumbnails img{display:block;width:100%;height:clamp(90px,10vw,132px);object-fit:contain;padding:8px;border:1px solid #8c776233;border-radius:0;background:#fff}
+.pf-certificate-thumbnails span{display:block;margin-top:8px;font-size:12px;font-weight:650}
+.pf-home[data-theme=dark] .pf-certificate-thumbnails img{border-color:#ffffff25}
+.pf-home[data-theme=dark] .pf-certificate-thumbnails span{color:#e5d7c8}
+@media(max-width:800px){
+ .pf-home main.pf-content>.pf-certificates .pf-certificates-heading{align-items:flex-start}
+ .pf-home main.pf-content>.pf-certificates .pf-certificates-heading h2{font-size:clamp(36px,8vw,48px)}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-toolbar{align-items:flex-start;flex-direction:column;gap:12px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-search{width:100%;max-width:none}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-feature{grid-template-columns:1fr;gap:12px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-feature-info{grid-column:1;grid-row:1;padding:10px 0 16px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-feature-image{grid-column:1;grid-row:2;min-height:260px}
+ .pf-home main.pf-content>.pf-certificates .pf-certificate-feature-footer{grid-column:1;grid-row:3}
+ .pf-certificate-thumbnails{margin:18px 0 0;gap:12px}
+ .pf-certificate-thumbnails button{flex-basis:160px}
+}
