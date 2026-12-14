@@ -1185,3 +1185,90 @@
   --gallery-shadow:#0006;
   background:radial-gradient(ellipse at 45% 35%,var(--gallery-glow),transparent 65%),var(--gallery-bg);
 }
+
+
+/* Give the certificates area more visual content and a clear browsing path. */
+.pf-home main.pf-content>.pf-certificates{
+  padding-top:clamp(48px,5vw,68px);
+  padding-bottom:clamp(44px,5vw,64px);
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-inner{max-width:1480px}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature{
+  grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);
+  column-gap:clamp(32px,5vw,76px);
+  row-gap:18px;
+  align-items:center;
+  margin-top:34px;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-image{
+  min-height:clamp(390px,34vw,500px);
+  padding:34px;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-image img{
+  max-height:440px;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-info{
+  padding:34px 18px 34px 0;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature-info>p{
+  font-size:17px;
+  line-height:1.8;
+}
+.pf-certificate-thumbnails{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:14px;
+  margin-top:26px;
+  padding-top:22px;
+  border-top:1px solid #8c776233;
+}
+.pf-certificate-thumbnails button{
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 12px;
+  border:1px solid #8c776233;
+  border-radius:14px;
+  background:#ffffff38;
+  color:inherit;
+  text-align:left;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.pf-certificate-thumbnails button:hover{transform:translateY(-3px);border-color:#9a744f99}
+.pf-certificate-thumbnails button.is-active{
+  border-color:#9a744f;
+  background:#9a744f18;
+}
+.pf-certificate-thumbnails img{
+  flex:0 0 62px;
+  width:62px;
+  height:46px;
+  object-fit:contain;
+  border-radius:6px;
+  background:#fff;
+}
+.pf-certificate-thumbnails span{
+  min-width:0;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.35;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.pf-home[data-theme=dark] .pf-certificate-thumbnails{border-color:#ffffff20}
+.pf-home[data-theme=dark] .pf-certificate-thumbnails button{background:#ffffff08;border-color:#ffffff20}
+.pf-home[data-theme=dark] .pf-certificate-thumbnails button.is-active{background:#c49a7022;border-color:#d0a77d}
+@media(max-width:800px){
+  .pf-home main.pf-content>.pf-certificates .pf-certificate-feature{grid-template-columns:1fr;gap:10px;margin-top:24px}
+  .pf-home main.pf-content>.pf-certificates .pf-certificate-feature-image{min-height:300px;padding:22px}
+  .pf-home main.pf-content>.pf-certificates .pf-certificate-feature-info{padding:24px 8px}
+  .pf-certificate-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px;padding-top:16px}
+  .pf-certificate-thumbnails button{padding:8px;gap:8px}
+  .pf-certificate-thumbnails img{flex-basis:48px;width:48px;height:40px}
+}
+@media(max-width:460px){
+  .pf-certificate-thumbnails{grid-template-columns:1fr}
+}
