@@ -1152,3 +1152,21 @@
 .pf-home main.pf-content>.pf-certificates:before{display:block;background:radial-gradient(circle at 82% 8%,#b69be82b,transparent 30%),radial-gradient(circle at 12% 85%,#b68a6120,transparent 34%)}
 .pf-home[data-theme=dark] main.pf-content>.pf-certificates{background:linear-gradient(135deg,#302b25,#292621 56%,#24211d);color:#f5eee5}
 .pf-home[data-theme=dark] main.pf-content>.pf-certificates:before{display:block;background:radial-gradient(circle at 82% 8%,#9b7bd02b,transparent 30%),radial-gradient(circle at 12% 85%,#b68a6118,transparent 34%)}
+
+
+/* Match the certificates section stage to the projects gallery background. */
+.pf-home main.pf-content>.pf-certificates{
+  --gallery-bg:#e9e4dc;
+  --gallery-glow:#fffaf0b3;
+  --gallery-shadow:#51443426;
+  background:radial-gradient(ellipse at 45% 35%,var(--gallery-glow),transparent 65%),var(--gallery-bg);
+  border-block:1px solid var(--pf-line);
+  box-shadow:inset 0 1px 0 #ffffff40,0 16px 35px -30px var(--gallery-shadow);
+}
+.pf-home main.pf-content>.pf-certificates:before{display:none}
+.pf-home[data-theme=dark] main.pf-content>.pf-certificates{
+  --gallery-bg:#302e2a;
+  --gallery-glow:#78664a22;
+  --gallery-shadow:#0006;
+  background:radial-gradient(ellipse at 45% 35%,var(--gallery-glow),transparent 65%),var(--gallery-bg);
+}
