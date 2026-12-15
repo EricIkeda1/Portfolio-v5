@@ -1909,3 +1909,39 @@
   .pf-certificate-editorial-document{flex-basis:84vw;width:84vw}
   .pf-certificate-editorial-document.is-landscape{flex-basis:84vw;width:84vw;height:280px}
 }
+
+
+/* Restore centered certificate section geometry after the full-bleed visual treatment. */
+.pf-home main.pf-content>.pf-certificates{
+  display:block;
+  width:100%;
+  max-width:none;
+  margin:0;
+  box-sizing:border-box;
+  left:auto;
+  right:auto;
+  transform:none;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-inner{
+  width:100%;
+  max-width:1500px;
+  margin-inline:auto;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading{
+  width:100%;
+  justify-content:space-between;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-toolbar{
+  width:100%;
+}
+.pf-home main.pf-content>.pf-certificates .pf-certificate-feature.pf-certificate-editorial{
+  width:100%;
+  margin-inline:auto;
+  grid-template-columns:minmax(260px,.34fr) minmax(0,.66fr);
+}
+@media(max-width:800px){
+  .pf-home main.pf-content>.pf-certificates{
+    width:100%;
+    margin:0;
+  }
+}
