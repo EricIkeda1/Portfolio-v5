@@ -141,6 +141,7 @@ function AnimatedNumber({ value }: { value: number | undefined }) {
 type GithubStatsData = {
   publicRepos:number
   ownRepos:number
+  languageCount:number
   yearsActive:number
   languages:{name:string;count:number;percent:number}[]
   updatedAt:string
@@ -162,7 +163,7 @@ function GitHubNumbers({ github }: { github: string }) {
   const metrics=[
     {label:t('Repositórios públicos'),value:stats?.publicRepos},
     {label:t('Projetos autorais'),value:stats?.ownRepos},
-    {label:t('Linguagens principais'),value:stats?.languages.length},
+    {label:t('Linguagens principais'),value:stats?.languageCount},
     {label:t('Anos no GitHub'),value:stats?.yearsActive},
   ]
   return <div className="pf-numbers">
