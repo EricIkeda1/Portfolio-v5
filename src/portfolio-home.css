@@ -2248,3 +2248,14 @@
 @media(prefers-reduced-motion:reduce){
   .pf-browser,.pf-browser:hover,.pf-tech,.pf-tech:hover{transform:none;transition:none}
 }
+
+
+/* Remove a numeração decorativa dos títulos das seções. */
+.pf-home main.pf-content>.pf-certificates .pf-certificates-heading>div:before{
+  content:"FORMAÇÃO & CONQUISTAS";
+}
+.pf-section-title h2:before,
+.pf-stack>h2:before,
+.pf-evolution h2:before{
+  content:none;
+}
