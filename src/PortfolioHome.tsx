@@ -186,7 +186,7 @@ function GitHubNumbers({ github }: { github: string }) {
       </>:<p>{loading?t('Carregando dados do GitHub...'):t('Distribuição de linguagens indisponível no momento.')}</p>}
     </div>
     <div className="pf-github-footnote">
-      <a href={github} target="_blank" rel="noreferrer">github.com/EricIkeda1 ↗</a>
+      <a href={github} target="_blank" rel="noreferrer">github.com/EricIkeda1</a>
       <span>{loading?t('Atualizando...'):stats?t('Dados atualizados automaticamente'):unavailable?t('Dados públicos do GitHub indisponíveis no momento.'):''}</span>
     </div>
   </div>
@@ -221,7 +221,7 @@ function CertificateShowcase({ certificates }: { certificates: PortfolioCertific
       <div className="pf-certificate-editorial-track" >
         {visible.slice(slide,slide+3).map((item,i)=><button type="button" key={item.id} className={`pf-certificate-editorial-document ${i===0?'is-active':''}`} onClick={()=>open(item.id)} aria-label={t('Visualizar certificado')+': '+t(item.title)}>
           <img src={item.image_url} alt={t(item.title)} loading="lazy" onLoad={e=>e.currentTarget.closest('button')?.classList.toggle('is-landscape',e.currentTarget.naturalWidth>e.currentTarget.naturalHeight)}/>
-          <span>{t('Visualizar documento')} ↗</span>
+          <span>{t('Visualizar documento')}</span>
         </button>)}
       </div>
     </div>
@@ -231,7 +231,7 @@ function CertificateShowcase({ certificates }: { certificates: PortfolioCertific
       <div className="pf-certificate-feature-arrows"><button onClick={()=>setSlide(i=>(i-1+visible.length)%visible.length)} aria-label={t('Anterior')}>←</button><button onClick={()=>setSlide(i=>(i+1)%visible.length)} aria-label={t('Próximo')}>→</button></div>
     </footer>
   </article>:<div className="pf-certificates-empty">{t('Nenhum certificado encontrado.')}</div>}
- </div><dialog ref={dialog} className="pf-certificate-viewer" onCancel={close} onClick={e=>{if(e.target===e.currentTarget)close()}}>{current&&<><header className="pf-viewer-header"><span className="pf-viewer-brand">{(current.issuer||'C').slice(0,2)}</span><div className="pf-viewer-heading"><strong>{t(current.title)}</strong><span>{current.issuer}{current.workload?' • '+current.workload:''}{current.issued_at?' • '+current.issued_at:''}</span></div><a className="pf-viewer-download" href={current.image_url} download target="_blank" rel="noreferrer">↓ {t('Baixar')}</a><button onClick={()=>window.open(current.image_url,'_blank','noopener,noreferrer')} aria-label={t('Abrir original')}>↗</button><button onClick={close} aria-label={t('Fechar')}>×</button></header><div className="pf-viewer-stage"><button className="pf-viewer-arrow pf-viewer-prev" onClick={()=>move(-1)} aria-label={t('Anterior')}>‹</button><div className="pf-viewer-document"><img src={current.image_url} alt={t(current.title)} style={{width:zoom+'%'}}/></div><button className="pf-viewer-arrow pf-viewer-next" onClick={()=>move(1)} aria-label={t('Próximo')}>›</button></div><div className="pf-viewer-controls"><span className="pf-viewer-pages">{activeIndex+1} / {visible.length}</span><div className="pf-viewer-zoom"><button onClick={()=>setZoom(v=>Math.max(50,v-10))}>−</button><span>{zoom}%</span><button onClick={()=>setZoom(v=>Math.min(200,v+10))}>＋</button></div><button className="pf-viewer-fullscreen" onClick={()=>dialog.current?.requestFullscreen?.()} aria-label={t('Tela cheia')}>⛶</button></div></>}</dialog></section>
+ </div><dialog ref={dialog} className="pf-certificate-viewer" onCancel={close} onClick={e=>{if(e.target===e.currentTarget)close()}}>{current&&<><header className="pf-viewer-header"><span className="pf-viewer-brand">{(current.issuer||'C').slice(0,2)}</span><div className="pf-viewer-heading"><strong>{t(current.title)}</strong><span>{current.issuer}{current.workload?' • '+current.workload:''}{current.issued_at?' • '+current.issued_at:''}</span></div><a className="pf-viewer-download" href={current.image_url} download target="_blank" rel="noreferrer">↓ {t('Baixar')}</a><button onClick={()=>window.open(current.image_url,'_blank','noopener,noreferrer')} aria-label={t('Abrir original')}>□</button><button onClick={close} aria-label={t('Fechar')}>×</button></header><div className="pf-viewer-stage"><button className="pf-viewer-arrow pf-viewer-prev" onClick={()=>move(-1)} aria-label={t('Anterior')}>‹</button><div className="pf-viewer-document"><img src={current.image_url} alt={t(current.title)} style={{width:zoom+'%'}}/></div><button className="pf-viewer-arrow pf-viewer-next" onClick={()=>move(1)} aria-label={t('Próximo')}>›</button></div><div className="pf-viewer-controls"><span className="pf-viewer-pages">{activeIndex+1} / {visible.length}</span><div className="pf-viewer-zoom"><button onClick={()=>setZoom(v=>Math.max(50,v-10))}>−</button><span>{zoom}%</span><button onClick={()=>setZoom(v=>Math.min(200,v+10))}>＋</button></div><button className="pf-viewer-fullscreen" onClick={()=>dialog.current?.requestFullscreen?.()} aria-label={t('Tela cheia')}>⛶</button></div></>}</dialog></section>
 }
 function PortfolioView(){
   const {content}=usePortfolioContent(); const {t}=useTranslation()
