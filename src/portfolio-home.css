@@ -2197,3 +2197,21 @@
   .pf-nav > .pf-brand{width:56px;min-width:56px;flex-basis:56px}
   .pf-nav > .pf-brand .pf-brand-logo{width:42px !important;height:42px !important}
 }
+
+
+/* Improve readability of the GitHub languages section */
+.pf-github-languages-heading{font-size:16px;gap:16px}
+.pf-github-languages-heading strong{font-size:17px;line-height:1.4}
+.pf-github-languages-heading span{font-size:13px}
+.pf-github-language-bar{height:11px}
+.pf-github-language-legend{gap:12px 20px}
+.pf-github-language-legend span{font-size:13px;gap:8px}
+.pf-github-language-legend i{width:9px;height:9px;flex:0 0 9px}
+.pf-github-language-legend b{font-size:13px}
+.pf-github-languages>p{font-size:13px}
+@media(max-width:760px){
+  .pf-github-languages-heading{align-items:flex-start;flex-direction:column;gap:4px}
+  .pf-github-languages-heading strong{font-size:16px}
+  .pf-github-language-legend{gap:10px 14px}
+  .pf-github-language-legend span,.pf-github-language-legend b{font-size:12px}
+}
