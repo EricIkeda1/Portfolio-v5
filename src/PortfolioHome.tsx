@@ -175,7 +175,7 @@ function GitHubNumbers({ github }: { github: string }) {
       </div>)}
     </div>
     <div className="pf-github-languages">
-      <div className="pf-github-languages-heading"><strong>{t('Linguagens mais utilizadas')}</strong><span>{stats?.languages.length||0} {t('linguagens')}</span></div>
+      <div className="pf-github-languages-heading"><strong>{t('Linguagens principais por repositório')}</strong><span>{stats?.languages.length||0} {t('linguagens')}</span></div>
       {stats?.languages.length ? <>
         <div className="pf-github-language-bar" role="img" aria-label={stats.languages.map(x=>x.name+' '+x.percent+'%').join(', ')}>
           {stats.languages.map(language=><span key={language.name} style={{width:language.percent+'%'}} title={language.name+' '+language.percent+'%'}/>)}
