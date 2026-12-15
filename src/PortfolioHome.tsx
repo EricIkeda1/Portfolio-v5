@@ -187,7 +187,7 @@ function GitHubNumbers({ github }: { github: string }) {
     </div>
     <div className="pf-github-footnote">
       <a href={github} target="_blank" rel="noreferrer">github.com/EricIkeda1 ↗</a>
-      <span>{loading?t('Atualizando...'):stats?t('Dados atualizados automaticamente'):unavailable?t('Configure GITHUB_TOKEN no servidor para carregar estatísticas reais.'):''}</span>
+      <span>{loading?t('Atualizando...'):stats?t('Dados atualizados automaticamente'):unavailable?t('Dados públicos do GitHub indisponíveis no momento.'):''}</span>
     </div>
   </div>
 }
