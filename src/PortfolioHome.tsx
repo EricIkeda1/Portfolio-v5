@@ -93,8 +93,9 @@ function ProjectPreview({ project, expandable = false }: { project: PortfolioPro
           const repo=project.github.replace('https://github.com/','').replace(/\.git$|\/$/g,'').toLowerCase()
           if(manifest[repo]?.image_url)return manifest[repo]
           const response=await fetch(`/api/content?view=project-image&id=${encodeURIComponent(project.id)}`)
-          const image=response.ok ? (await response.json()).image_url : null
-          return image ? {image_url:image} : null
+          if(!response.ok)return null
+          const payload=await response.json()
+          return payload.image_url ? {image_url:payload.image_url} : null
         }).catch(()=>null))
       void imageRequests.get(key)!.then(url=>{if(active)setDiscovered(url)})
     }
