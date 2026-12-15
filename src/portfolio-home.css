@@ -2247,3 +2247,26 @@
   .pf-github-languages-heading span{font-size:14px}
   .pf-github-language-legend span,.pf-github-language-legend b{font-size:15px}
 }
+
+
+/* Keep the language legend on one line and use black text */
+.pf-github-language-legend{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:10px 18px;
+  white-space:nowrap;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding-bottom:4px;
+  scrollbar-width:thin;
+}
+.pf-github-language-legend span{
+  flex:0 0 auto;
+  color:#000;
+}
+.pf-github-language-legend b{color:#000}
+@media(max-width:760px){
+  .pf-github-language-legend{gap:10px 14px}
+  .pf-github-language-legend span{font-size:14px}
+}
