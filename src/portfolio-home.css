@@ -2133,3 +2133,34 @@
   .pf-nav-socials a{width:32px;height:32px;min-width:32px}
   .pf-nav-socials svg{width:16px;height:16px}
 }
+
+
+/* Garantir que a área da marca não seja comprimida pelo flex do navbar */
+.pf-nav>.pf-brand{
+  width:140px;
+  min-width:140px;
+  flex:0 0 140px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+.pf-nav>.pf-brand .pf-brand-logo{
+  display:block;
+  width:140px !important;
+  min-width:140px;
+  height:58px !important;
+  object-fit:contain;
+  object-position:left center;
+}
+@media(max-width:1100px){
+  .pf-nav>.pf-brand{width:124px;min-width:124px;flex-basis:124px}
+  .pf-nav>.pf-brand .pf-brand-logo{width:124px !important;min-width:124px;height:52px !important}
+}
+@media(max-width:760px){
+  .pf-nav>.pf-brand{width:108px;min-width:108px;flex-basis:108px}
+  .pf-nav>.pf-brand .pf-brand-logo{width:108px !important;min-width:108px;height:46px !important}
+}
+@media(max-width:380px){
+  .pf-nav>.pf-brand{width:96px;min-width:96px;flex-basis:96px}
+  .pf-nav>.pf-brand .pf-brand-logo{width:96px !important;min-width:96px;height:42px !important}
+}
