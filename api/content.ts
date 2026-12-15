@@ -19,7 +19,7 @@ export default async function handler(req: any, res: any) {
     try {
       const content = await readPortfolioContent(false)
       const project = content.projects.find((item: any) => String(item.id) === id)
-      if (!project) return res.status(404).json({ image_url: null })
+      if (!project) return res.status(200).json({ image_url: null, source: null, reason: 'project-not-found' })
       const image = project.image_url || await findProjectImage(project.github)
       res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600')
       return res.status(200).json({ image_url: image, source: project.image_url ? 'admin' : image ? 'github' : null })
