@@ -138,10 +138,57 @@ function AnimatedNumber({ value }: { value: number | undefined }) {
   }, [value])
   return <strong ref={element} aria-label={value === undefined ? undefined : String(value)}><span aria-hidden="true">{display ?? '—'}</span></strong>
 }
+type GithubStatsData = {
+  publicRepos:number
+  ownRepos:number
+  yearsActive:number
+  languages:{name:string;count:number;percent:number}[]
+  updatedAt:string
+}
 function GitHubNumbers({ github }: { github: string }) {
   const {t}=useTranslation()
-  // GitHub's unauthenticated API is rate-limited; keep this section useful without it.
-  return <div className="pf-numbers"><h2>{t('Números reais')}</h2><div className="pf-stats"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.69-1.46-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v3c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg></a><div><span>{t('Repositórios públicos')}</span><strong>GitHub</strong></div><div><span>{t('Linguagens principais')}</span><strong>Open source</strong></div></div><small>{t('Explore meus projetos, tecnologias e contribuições diretamente no GitHub.')}</small></div>
+  const [stats,setStats]=useState<GithubStatsData|null>(null)
+  const [loading,setLoading]=useState(true)
+  const [unavailable,setUnavailable]=useState(false)
+  useEffect(()=>{
+    let active=true
+    fetch('/api/content?view=github-stats')
+      .then(async response=>{if(!response.ok)throw new Error('GitHub stats unavailable');return response.json()})
+      .then(data=>{if(active)setStats(data as GithubStatsData)})
+      .catch(()=>{if(active)setUnavailable(true)})
+      .finally(()=>{if(active)setLoading(false)})
+    return()=>{active=false}
+  },[])
+  const metrics=[
+    {label:t('Repositórios públicos'),value:stats?.publicRepos},
+    {label:t('Projetos autorais'),value:stats?.ownRepos},
+    {label:t('Linguagens principais'),value:stats?.languages.length},
+    {label:t('Anos no GitHub'),value:stats?.yearsActive},
+  ]
+  return <div className="pf-numbers">
+    <h2>{t('Números reais')}</h2>
+    <div className="pf-github-metrics">
+      {metrics.map(metric=><div className="pf-github-metric" key={metric.label}>
+        <span>{metric.label}</span>
+        <strong>{loading?'—':metric.value===undefined?'—':metric.value}</strong>
+      </div>)}
+    </div>
+    <div className="pf-github-languages">
+      <div className="pf-github-languages-heading"><strong>{t('Linguagens mais utilizadas')}</strong><span>{stats?.languages.length||0} {t('linguagens')}</span></div>
+      {stats?.languages.length ? <>
+        <div className="pf-github-language-bar" role="img" aria-label={stats.languages.map(x=>x.name+' '+x.percent+'%').join(', ')}>
+          {stats.languages.map(language=><span key={language.name} style={{width:language.percent+'%'}} title={language.name+' '+language.percent+'%'}/>)}
+        </div>
+        <div className="pf-github-language-legend">
+          {stats.languages.map(language=><span key={language.name}><i/>{language.name}<b>{language.percent}%</b></span>)}
+        </div>
+      </>:<p>{loading?t('Carregando dados do GitHub...'):t('Distribuição de linguagens indisponível no momento.')}</p>}
+    </div>
+    <div className="pf-github-footnote">
+      <a href={github} target="_blank" rel="noreferrer">github.com/EricIkeda1 ↗</a>
+      <span>{loading?t('Atualizando...'):stats?t('Dados atualizados automaticamente'):unavailable?t('Configure GITHUB_TOKEN no servidor para carregar estatísticas reais.'):''}</span>
+    </div>
+  </div>
 }
 function CertificateShowcase({ certificates }: { certificates: PortfolioCertificate[] }) {
  const {t}=useTranslation()
