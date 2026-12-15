@@ -1,6 +1,7 @@
 type GitHubStats = {
   publicRepos: number
   ownRepos: number
+  languageCount: number
   yearsActive: number
   createdAt: string
   languages: { name: string; count: number; percent: number }[]
@@ -69,6 +70,7 @@ export async function readGitHubStats() {
   const data: GitHubStats = {
     publicRepos: user.public_repos,
     ownRepos,
+    languageCount: languageBytes.size,
     yearsActive,
     createdAt,
     languages,
