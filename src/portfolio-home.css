@@ -2041,3 +2041,43 @@
 .pf-nav-socials svg{width:18px;height:18px;display:block}
 @media(max-width:760px){.pf-nav-socials{gap:4px}.pf-nav-socials a{width:34px;height:34px}.pf-nav-socials svg{width:16px;height:16px}}
 @media(max-width:380px){.pf-nav-socials{gap:2px}.pf-nav-socials a{width:30px;height:30px}}
+
+
+/* Navbar com melhor hierarquia e elementos mais legíveis */
+.pf-nav{padding:16px 30px;gap:clamp(18px,2vw,30px);min-height:88px}
+.pf-brand{display:flex;align-items:center;flex:0 0 auto}
+.pf-brand-logo{width:148px;height:62px}
+.pf-nav nav{gap:clamp(18px,2vw,32px)}
+.pf-nav nav a{font-size:clamp(16px,1.15vw,18px);font-weight:700;padding:10px 0}
+.pf-nav-tools{gap:12px}
+.pf-nav-socials{gap:8px}
+.pf-nav-socials a{width:44px;height:44px}
+.pf-nav-socials svg{width:22px;height:22px}
+.pf-nav-xp{min-height:44px;padding:10px 13px}
+.pf-nav-xp span{font-size:17px}
+.pf-nav-xp small{font-size:12px}
+.pf-theme{width:46px;height:46px}
+.pf-theme svg{width:26px;height:26px}
+@media(max-width:1100px){
+  .pf-nav{padding:14px 20px;gap:16px}
+  .pf-brand-logo{width:128px;height:54px}
+  .pf-nav nav{gap:15px}
+  .pf-nav nav a{font-size:15px}
+  .pf-nav-tools{gap:8px}
+  .pf-nav-socials a{width:40px;height:40px}
+}
+@media(max-width:760px){
+  .pf-nav{min-height:70px;padding:10px 14px;gap:8px}
+  .pf-brand-logo{width:112px;height:48px}
+  .pf-nav-tools{gap:6px}
+  .pf-nav-socials{gap:5px}
+  .pf-nav-socials a{width:38px;height:38px}
+  .pf-nav-socials svg{width:19px;height:19px}
+  .pf-theme{width:40px;height:40px}
+  .pf-theme svg{width:23px;height:23px}
+  .pf-nav nav a{font-size:16px}
+}
+@media(max-width:380px){
+  .pf-brand-logo{width:98px;height:43px}
+  .pf-nav-socials a{width:34px;height:34px}
+}
