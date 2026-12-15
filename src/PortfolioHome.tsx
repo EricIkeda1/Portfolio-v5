@@ -139,29 +139,9 @@ function AnimatedNumber({ value }: { value: number | undefined }) {
 }
 function GitHubNumbers({ github }: { github: string }) {
   const {t}=useTranslation()
-  const [stats,setStats]=useState<{repos:number;languages:number}|null>(null)
-  useEffect(()=>{
-    const controller=new AbortController()
-    let username='EricIkeda1'
-    try { const url=new URL(github); if(url.hostname==='github.com') username=url.pathname.split('/').filter(Boolean)[0] || username } catch { /* Default public profile. */ }
-    async function fetchStats(){
-      const response=await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`,{signal:controller.signal})
-      if(!response.ok)throw Error('GitHub unavailable')
-      const user=await response.json()
-      const languages=new Set<string>()
-      for(let page=1;page<=Math.ceil(user.public_repos/100);page++){
-        const response=await fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&page=${page}`,{signal:controller.signal})
-        if(!response.ok)throw Error('GitHub unavailable')
-        const repos=await response.json();repos.forEach((repo:{language:string|null})=>{if(repo.language)languages.add(repo.language)})
-      }
-      if(!controller.signal.aborted)setStats({repos:user.public_repos,languages:languages.size})
-    }
-    void fetchStats().catch(()=>{})
-    return ()=>controller.abort()
-  },[github])
-  return <div className="pf-numbers"><h2>{t('Números reais')}</h2><div className="pf-stats"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.69-1.46-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v3c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg></a><div><span>{t('Repositórios públicos')}</span><AnimatedNumber value={stats?.repos}/></div><div><span>{t('Linguagens principais')}</span><AnimatedNumber value={stats?.languages}/></div></div><small>{t('Dados públicos do GitHub. As contagens aparecem quando disponíveis.')}</small></div>
+  // GitHub's unauthenticated API is rate-limited; keep this section useful without it.
+  return <div className="pf-numbers"><h2>{t('Números reais')}</h2><div className="pf-stats"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.69-1.46-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v3c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg></a><div><span>{t('Repositórios públicos')}</span><strong>GitHub</strong></div><div><span>{t('Linguagens principais')}</span><strong>Open source</strong></div></div><small>{t('Explore meus projetos, tecnologias e contribuições diretamente no GitHub.')}</small></div>
 }
-
 function CertificateShowcase({ certificates }: { certificates: PortfolioCertificate[] }) {
  const {t}=useTranslation()
  const items=certificates.filter(x=>x.published!==false).sort((x,y)=>x.sort_order-y.sort_order)
