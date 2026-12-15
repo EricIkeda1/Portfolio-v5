@@ -196,48 +196,10 @@ export default function Highlights() {
   }, [])
 
   useEffect(() => {
-    async function fetchGitHub() {
-      try {
-        const [userRes, reposRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${GITHUB_USER}`),
-          fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100`),
-        ])
-        const user: GithubUser = await userRes.json()
-        const repos: GithubRepo[] = await reposRes.json()
-
-        const nonForks = repos.filter((r) => !r.fork)
-        const langCount: Record<string, number> = {}
-        for (const r of nonForks) {
-          if (r.language) langCount[r.language] = (langCount[r.language] ?? 0) + 1
-        }
-        const languages = Object.entries(langCount)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 5)
-          .map(([name, count]) => ({ name, count }))
-
-        const createdYear = new Date(user.created_at).getFullYear()
-        const yearsActive = new Date().getFullYear() - createdYear
-
-        setStats({ repos: user.public_repos, ownRepos: nonForks.length, languages, yearsActive })
-      } catch {
-        // fallback to static values if API fails
-        setStats({
-          repos: 50,
-          ownRepos: 45,
-          languages: [
-            { name: 'TypeScript', count: 18 },
-            { name: 'Dart', count: 10 },
-            { name: 'Python', count: 8 },
-            { name: 'JavaScript', count: 5 },
-            { name: 'HTML', count: 4 },
-          ],
-          yearsActive: 2,
-        })
-      } finally {
-        setLoading(false)
-      }
-    }
-    fetchGitHub()
+    // Avoid direct unauthenticated GitHub API calls in the browser.
+    // The profile link remains available when live stats are not configured.
+    setStats(null)
+    setLoading(false)
   }, [])
 
   return (
