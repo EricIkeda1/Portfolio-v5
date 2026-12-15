@@ -2215,3 +2215,19 @@
   .pf-github-language-legend{gap:10px 14px}
   .pf-github-language-legend span,.pf-github-language-legend b{font-size:12px}
 }
+
+
+/* Larger typography for GitHub language breakdown */
+.pf-github-languages-heading strong{font-size:20px;line-height:1.45}
+.pf-github-languages-heading span{font-size:15px}
+.pf-github-language-bar{height:13px;margin:17px 0}
+.pf-github-language-legend{gap:14px 22px}
+.pf-github-language-legend span{font-size:15px;gap:9px}
+.pf-github-language-legend i{width:10px;height:10px;flex-basis:10px}
+.pf-github-language-legend b{font-size:15px}
+.pf-github-languages>p{font-size:14px}
+@media(max-width:760px){
+  .pf-github-languages-heading strong{font-size:18px}
+  .pf-github-languages-heading span{font-size:14px}
+  .pf-github-language-legend span,.pf-github-language-legend b{font-size:14px}
+}
