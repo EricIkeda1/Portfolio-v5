@@ -1577,3 +1577,25 @@
     padding:10px;
   }
 }
+
+
+/* Landscape certificates get a wider, shorter frame so the document fills its mat. */
+.pf-certificate-editorial-document.is-landscape{
+  flex-basis:clamp(430px,48vw,560px);
+  width:clamp(430px,48vw,560px);
+  height:clamp(300px,27vw,370px);
+  align-self:center;
+}
+.pf-certificate-editorial-document.is-landscape img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+@media(max-width:800px){
+  .pf-certificate-editorial-document.is-landscape{
+    flex-basis:84vw;
+    width:84vw;
+    height:260px;
+    align-self:center;
+  }
+}
