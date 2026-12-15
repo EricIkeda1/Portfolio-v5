@@ -2107,3 +2107,29 @@
   .pf-nav-socials a{width:39px;height:39px;min-width:39px}
   .pf-nav-socials svg{width:21px;height:21px}
 }
+
+
+/* Ajuste equilibrado do navbar: proporções mais discretas */
+.pf-nav{min-height:88px;padding:14px 28px}
+.pf-nav .pf-brand-logo{width:140px;height:58px;max-width:100%}
+.pf-nav-socials{gap:7px}
+.pf-nav-socials a{width:42px;height:42px;min-width:42px}
+.pf-nav-socials svg{width:21px;height:21px}
+@media(max-width:1100px){
+  .pf-nav{min-height:82px;padding:12px 20px}
+  .pf-nav .pf-brand-logo{width:124px;height:52px}
+  .pf-nav-socials a{width:38px;height:38px;min-width:38px}
+  .pf-nav-socials svg{width:19px;height:19px}
+}
+@media(max-width:760px){
+  .pf-nav{min-height:70px;padding:10px 14px}
+  .pf-nav .pf-brand-logo{width:108px;height:46px}
+  .pf-nav-socials{gap:5px}
+  .pf-nav-socials a{width:35px;height:35px;min-width:35px}
+  .pf-nav-socials svg{width:18px;height:18px}
+}
+@media(max-width:380px){
+  .pf-nav .pf-brand-logo{width:96px;height:42px}
+  .pf-nav-socials a{width:32px;height:32px;min-width:32px}
+  .pf-nav-socials svg{width:16px;height:16px}
+}
