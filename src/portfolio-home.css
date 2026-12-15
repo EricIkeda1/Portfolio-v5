@@ -1547,3 +1547,33 @@
   .pf-certificate-editorial-document{padding:9px}
   .pf-certificate-editorial-document img{border-width:3px}
 }
+
+
+/* Larger certificate previews: prioritize legibility over showing three tiny documents. */
+.pf-certificate-editorial-gallery{
+  height:clamp(350px,34vw,490px);
+  overflow:hidden;
+}
+.pf-certificate-editorial-track{
+  width:max-content;
+  gap:18px;
+}
+.pf-certificate-editorial-document{
+  flex:0 0 clamp(300px,44vw,430px);
+  width:clamp(300px,44vw,430px);
+  padding:13px;
+}
+.pf-certificate-editorial-document img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+@media(max-width:800px){
+  .pf-certificate-editorial-gallery{height:320px;overflow-x:auto;overflow-y:hidden}
+  .pf-certificate-editorial-track{width:max-content}
+  .pf-certificate-editorial-document{
+    flex:0 0 84vw;
+    width:84vw;
+    padding:10px;
+  }
+}
