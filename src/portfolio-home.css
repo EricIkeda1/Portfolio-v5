@@ -2270,3 +2270,67 @@
   .pf-github-language-legend{gap:10px 14px}
   .pf-github-language-legend span{font-size:14px}
 }
+
+/* Correções de responsividade mobile — navbar, hero e prévia */
+@media (max-width:760px){
+  .pf-home{width:100%;max-width:100%;overflow-x:hidden}
+  .pf-content{width:100%;max-width:100%;padding-left:18px;padding-right:18px}
+  .pf-nav{width:calc(100% - 24px);max-width:none;margin:12px 12px 0;padding:9px 11px;min-height:0;display:flex;flex-wrap:wrap;align-items:center;gap:7px 8px;overflow:visible}
+  .pf-nav>.pf-brand{width:46px;min-width:46px;flex:0 0 46px;min-height:42px}
+  .pf-nav>.pf-brand .pf-brand-logo{width:42px!important;min-width:42px;height:42px!important}
+  .pf-nav-tools{margin-left:auto;min-width:0;max-width:calc(100% - 54px);display:flex;align-items:center;justify-content:flex-end;gap:5px}
+  .pf-nav-socials{display:flex;gap:4px;flex:0 0 auto}
+  .pf-nav-socials a{width:30px;height:30px;min-width:30px}
+  .pf-nav-socials svg{width:15px;height:15px}
+  .pf-nav-xp{min-width:48px;min-height:30px;height:30px;padding:3px 7px;gap:3px;border-radius:30px;display:flex;align-items:center}
+  .pf-nav-xp span{font-size:12px}
+  .pf-nav-xp small{font-size:9px}
+  .pf-nav .language-selector{flex:0 0 auto}
+  .pf-nav .language-selector select{width:39px;min-width:39px;min-height:30px;height:30px;padding:2px 4px;font-size:10px}
+  .pf-theme{width:30px;height:30px;min-width:30px}
+  .pf-theme svg{width:17px;height:17px}
+  .pf-menu-button{display:flex;flex:0 0 30px;width:30px;min-width:30px;height:30px;padding:4px;align-items:center;justify-content:center}
+  .pf-menu-button span{width:17px;height:1.5px}
+  .pf-nav nav{display:none;order:3;flex:0 0 100%;width:100%;min-width:0;margin:4px 0 0;padding:10px 0 2px;border-top:1px solid var(--pf-line)}
+  .pf-nav nav.is-open{display:block}
+  .pf-nav nav .pf-menu-inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .pf-nav nav a{display:block;min-width:0;padding:10px 8px;font-size:13px;line-height:1.2;text-align:center;white-space:normal;background:var(--pf-card);border:1px solid var(--pf-line);border-radius:9px}
+  .pf-hero{width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:34px 0 25px}
+  .pf-hero>div:first-child{width:100%;min-width:0}
+  .pf-hero h1{font-size:clamp(2.45rem,10vw,3.5rem);line-height:1.04;white-space:normal;overflow-wrap:anywhere;margin:9px 0 8px}
+  .pf-hero>div>p,.pf-hero .developer-roles,.pf-hero .pf-developer-roles{max-width:100%;font-size:clamp(1rem,4.5vw,1.35rem);line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+  .pf-hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pf-hero-actions .pf-button,.pf-hero-actions .pf-hero-social{margin:0;min-height:40px;padding:9px 12px;font-size:12px;white-space:nowrap}
+  .pf-hero-actions svg{width:15px;height:15px;flex:0 0 auto}
+  .pf-hero-art{width:100%;min-width:0;max-width:100%;overflow:hidden}
+  .pf-browser{width:100%;max-width:100%;min-width:0;transform:none;border-width:4px;border-radius:13px}
+  .pf-browser-bar{min-width:0;padding:6px 8px}
+  .pf-browser-bar>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pf-food-cover{width:100%;min-height:clamp(150px,58vw,205px)}
+  .pf-food-cover>img{max-width:65%;object-fit:cover}
+  .pf-food-cover>div{max-width:68%;padding:24px 12px}
+  .pf-food-cover p{font-size:clamp(9px,2.8vw,12px)}
+  .pf-food-bottom{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px}
+  .pf-food-bottom>span{min-width:0;font-size:8px;overflow-wrap:anywhere}
+  .pf-food-bottom b{font-size:14px}
+  .pf-art-caption{font-size:9px;text-align:right}
+}
+@media(max-width:390px){
+  .pf-content{padding-left:15px;padding-right:15px}
+  .pf-nav{width:calc(100% - 18px);margin:9px 9px 0;padding:8px}
+  .pf-nav>.pf-brand{width:40px;min-width:40px;flex-basis:40px}
+  .pf-nav>.pf-brand .pf-brand-logo{width:38px!important;min-width:38px;height:38px!important}
+  .pf-nav-tools{max-width:calc(100% - 46px);gap:3px}
+  .pf-nav-socials{gap:3px}
+  .pf-nav-socials a{width:27px;height:27px;min-width:27px}
+  .pf-nav-socials svg{width:14px;height:14px}
+  .pf-nav-xp{min-width:43px;height:27px;min-height:27px;padding:2px 5px}
+  .pf-nav-xp span{font-size:11px}
+  .pf-nav .language-selector select{width:34px;min-width:34px;height:27px;min-height:27px;font-size:9px}
+  .pf-theme,.pf-menu-button{width:27px;height:27px;min-width:27px;flex-basis:27px}
+  .pf-menu-button{padding:3px}
+  .pf-menu-button span{width:16px}
+  .pf-hero{padding-top:27px}
+  .pf-hero h1{font-size:clamp(2.25rem,10vw,2.8rem)}
+  .pf-hero-actions .pf-button,.pf-hero-actions .pf-hero-social{padding:8px 10px;font-size:11px}
+}
