@@ -2334,3 +2334,184 @@
   .pf-hero h1{font-size:clamp(2.25rem,10vw,2.8rem)}
   .pf-hero-actions .pf-button,.pf-hero-actions .pf-hero-social{padding:8px 10px;font-size:11px}
 }
+
+
+/* Mobile: certificado com leitura confortável, filtros roláveis e documentos em carrossel */
+@media (max-width: 760px) {
+  .pf-home main.pf-content > .pf-certificates {
+    width: 100vw;
+    max-width: 100vw;
+    min-height: 0;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 38px 16px 34px;
+    display: block;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificates-inner {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificates-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 0 0 15px;
+    margin: 0;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificates-heading h2 {
+    font-size: clamp(28px, 8vw, 38px);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificates-heading p {
+    font-size: 13px;
+    line-height: 1.45;
+    max-width: 34ch;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificates-total {
+    margin: 0;
+    font-size: 12px;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    margin: 15px 0 18px;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 7px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0 7px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-filters button {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 7px 11px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-search {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-search input {
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-feature.pf-certificate-editorial {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 245px auto;
+    gap: 13px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-feature-info {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-feature-info h3 {
+    font-size: clamp(19px, 5.4vw, 24px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-feature-info p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-editorial-gallery {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+    height: 245px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-editorial-track {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 10px;
+    width: max-content;
+    min-width: 100%;
+    height: 100%;
+    transform: none !important;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-editorial-document,
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-editorial-document.is-landscape {
+    display: flex;
+    flex: 0 0 min(82vw, 330px);
+    width: min(82vw, 330px);
+    min-width: 0;
+    height: 100%;
+    max-height: 245px;
+    align-self: stretch;
+    padding: 9px;
+    box-sizing: border-box;
+    scroll-snap-align: center;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-editorial-document img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-feature-footer {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 0 0;
+  }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-dots {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    max-width: 65%;
+    overflow-x: auto;
+  }
+}
+@media (max-width: 390px) {
+  .pf-home main.pf-content > .pf-certificates { padding: 32px 13px 28px; }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-editorial-gallery { height: 220px; }
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-editorial-document,
+  .pf-home main.pf-content > .pf-certificates .pf-certificate-editorial-document.is-landscape {
+    flex-basis: 84vw;
+    width: 84vw;
+    max-height: 220px;
+  }
+}
