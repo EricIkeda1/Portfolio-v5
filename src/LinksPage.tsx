@@ -15,12 +15,6 @@ const networks = [
     icon: 'instagram',
   },
   {
-    name: 'LinkedIn',
-    handle: 'Eric Yuji Ikeda',
-    href: 'https://www.linkedin.com/in/ericikeda1/',
-    icon: 'linkedin',
-  },
-  {
     name: 'Spotify',
     handle: 'Meu perfil',
     href: 'https://open.spotify.com/user/zxcc5n3o1k5z5jd478dlcc8e8',
@@ -46,7 +40,7 @@ export default function LinksPage() {
     const previousTitle = document.title
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
     const previousIcon = icon?.getAttribute('href')
-    document.title = 'Eric Yuji Ikeda · Me encontre por aqui'
+    document.title = 'Eric Ikeda · Me encontre por aqui'
     icon?.setAttribute('href', '/social-icon.svg')
     return () => {
       document.title = previousTitle
@@ -60,16 +54,12 @@ export default function LinksPage() {
         <header className="links-profile">
         <div className="links-avatar">
           {photoError ? <span className="links-avatar-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="12" cy="8" r="4" /><path d="M4 22v-2a8 8 0 0 1 16 0v2" /></svg></span> : (
-            <img src="/api/profile-image?size=avatar" alt="Foto de Eric Yuji Ikeda" width="104" height="104" loading="eager" fetchPriority="high" decoding="async" onError={() => setPhotoError(true)} />
+            <img src="/api/profile-image?size=avatar" alt="Foto de Eric Ikeda" width="104" height="104" loading="eager" fetchPriority="high" decoding="async" onError={() => setPhotoError(true)} />
           )}
         </div>
         <TypingName />
         <p className="links-bio">Tecnologia, jogos e vida real.</p>
         </header>
-        <a className="links-portfolio" href="https://www.ericyikeda.com.br/" target="_blank" rel="noopener noreferrer">
-          <span className="links-portfolio-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8m-4-4v4m-3-9-2 2 2 2m6-4 2 2-2 2"/></svg></span>
-          <span className="links-portfolio-copy"><strong>Conheça meu portfólio</strong><small>Ideias que viraram projetos reais</small></span>
-        </a>
         <ShareLinks />
         <nav className="links-nav" aria-label="Minhas redes sociais">
           {networks.map(network => (
