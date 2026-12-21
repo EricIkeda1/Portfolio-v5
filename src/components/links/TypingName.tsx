@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const NAME = 'Eric Yuji Ikeda'
+const NAME = 'Eric Ikeda'
 export default function TypingName() {
   const [count, setCount] = useState(NAME.length)
   useEffect(() => {
